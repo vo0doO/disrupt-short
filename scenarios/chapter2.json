@@ -1,0 +1,525 @@
+{
+  "chapter": 2,
+  "title": "Новая энергия",
+  "description": "Старый энергетический узел становится всё менее надёжным. Его можно продолжать чинить, но это требует всё больше ресурсов и не решает проблему устойчивости. Поселению нужна новая энергетическая модель — но переход означает риск, сопротивление и необходимость делать ставку на непроверенное.",
+  "day_start": 75,
+  "day_end": 55,
+  "events_on_start": {
+    "energy": 45,
+    "water": 60,
+    "people_morale": 50,
+    "resources": 40
+  },
+  "scenes": [
+    {
+      "id": "ch2_s1_node_decline",
+      "background": "energy_node_damaged",
+      "characters": ["engineer", "elder"],
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "День 74. Утренний обход. Энергоузел работает на 45% мощности. Кира уже третьи сутки не спала. На столе — отчёт, который она просила вас прочитать."
+        },
+        {
+          "speaker": "engineer",
+          "text": "Архитектор, я написала честный прогноз. При текущем износе узел продержится ещё 40 дней. Сезон бурь начнётся на 50-й. То есть мы останемся без энергии за 10 дней до бури. Я могу тянуть ремонт, но каждая починка даёт всё меньше эффекта. Мы на экспоненте разрушения.",
+          "choices": null
+        },
+        {
+          "speaker": "elder",
+          "text": "40 дней — это ещё 40 дней. Может, за это время найдём запчасти. Может, караван привезёт что-то. Не нужно паниковать и бросаться в авантюры.",
+          "choices": [
+            {
+              "id": "ch2_s1_c1",
+              "text": "Кира, составь план максимального продления работы узла. Выжмем из него всё возможное. Параллельно ищем запчасти через Рустама.",
+              "type": "conservative",
+              "scores": {
+                "cognitive_disruption": -2,
+                "tech_vision": -1,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 0,
+                "adaptive_resilience": -1,
+                "ecosystem_intelligence": 0,
+                "self_renewal": -2
+              },
+              "weight": 2.5,
+              "next_scene": "ch2_s2_technician_arrives",
+              "consequence_text": "Вы продолжаете латать. Каждый ремонт стоит дороже предыдущего. Экспонента не остановилась — вы просто бежите по ней медленнее."
+            },
+            {
+              "id": "ch2_s1_c2",
+              "text": "40 дней — это дедлайн. Нам нужна альтернатива. Кира, что ты знаешь о термальных генераторах? Марк нашёл информацию о лаборатории на юге.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 2,
+                "tech_vision": 2,
+                "discovery": 1,
+                "transformational_leadership": 1,
+                "exec_power": 0,
+                "adaptive_resilience": 1,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 1
+              },
+              "weight": 3.0,
+              "next_scene": "ch2_s2_technician_arrives",
+              "consequence_text": "Кира выпрямляется. «Термальная энергия? Я читала про это в старых архивах. Теоретически возможно. Но нам нужен кто-то, кто работал с этой технологией». Начало нового пути."
+            },
+            {
+              "id": "ch2_s1_c3",
+              "text": "Нам нужен внешний эксперт. Рустам, у караванщиков есть техник с солнечными батареями. Можешь договориться о визите? Пусть оценит наши варианты.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 1,
+                "discovery": 1,
+                "transformational_leadership": 0,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 2,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s2_technician_arrives",
+              "consequence_text": "Рустам отправляет гонца к каравану. Через три дня приходит ответ: техник приедет, если вы дадите ему место на неделю и доступ к мастерской."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s2_technician_arrives",
+      "background": "workshop",
+      "characters": ["engineer", "scout", "npc_technician"],
+      "events_before": {
+        "day_change": -5,
+        "energy": -8,
+        "notification": "Прибыл техник из лаборатории — Григорий, бывший исследователь термальных систем."
+      },
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "Григорий — худой мужчина лет пятидесяти с обожжёнными руками. Он работал в той самой лаборатории на юге. Марк привёл его."
+        },
+        {
+          "speaker": "npc_technician",
+          "text": "Да, я знаю про термальный генератор. Два взорвались, третий работал полгода и заглох. Проблема не в самой технологии — в управляющем контуре. Старая электроника не справлялась с нагрузкой. Но если использовать современные компоненты из вашей мастерской... теоретически возможно. Только вот — мне нужна неделя и половина ваших запасов проводки.",
+          "choices": null
+        },
+        {
+          "speaker": "engineer",
+          "text": "Половина проводки — это то, что я держу на ремонт узла. Если отдать — узел не протянет 40 дней. Может, 25.",
+          "choices": [
+            {
+              "id": "ch2_s2_c1",
+              "text": "Григорий, мы не можем рисковать всеми запасами. Можно сделать сначала чертёж? Покажи мне концепт — потом решим по ресурсам.",
+              "type": "bureaucratic",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": -1,
+                "transformational_leadership": -1,
+                "exec_power": -2,
+                "adaptive_resilience": -1,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 0
+              },
+              "weight": 1.5,
+              "next_scene": "ch2_s3_cannibalization",
+              "consequence_text": "Григорий рисует чертёж. Красивый, но бумажный. Прошла неделя — и ещё неделя до решения. Узел потерял ещё 10%."
+            },
+            {
+              "id": "ch2_s2_c2",
+              "text": "Отдаём проводку. Кира, переведи узел в энергосберегающий режим — отключаем всё неосновное. Григорий, у тебя неделя. Начинай.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 2,
+                "tech_vision": 2,
+                "discovery": 0,
+                "transformational_leadership": 2,
+                "exec_power": 2,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 1
+              },
+              "weight": 3.0,
+              "next_scene": "ch2_s3_cannibalization",
+              "consequence_text": "Радикальное решение. Половина поселения во тьме. Лев в ярости. Но в мастерской горит свет, и Григорий работает. Вы сделали ставку."
+            },
+            {
+              "id": "ch2_s2_c3",
+              "text": "Кира, есть ли в поселении другие источники проводки? Разберём модуль, который уже нежилой? Так и узел останется, и Григорию хватит.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 1,
+                "tech_vision": 0,
+                "discovery": 1,
+                "transformational_leadership": 0,
+                "exec_power": 1,
+                "adaptive_resilience": 1,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s3_cannibalization",
+              "consequence_text": "Кира находит заброшенный модуль F. В нём достаточно проводки для Григория, хотя качество хуже. Компромисс, но работоспособный."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s3_cannibalization",
+      "background": "settlement_overview",
+      "characters": ["elder", "medic", "engineer"],
+      "events_before": {
+        "day_change": -3,
+        "energy": -5,
+        "people_morale": -10,
+        "notification": "Лев собрал группу недовольных. Они требуют прекратить 'эксперименты' и вернуть энергию."
+      },
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "У жилого модуля A собралась группа из десяти жителей. Лев стоит впереди. Они перекрыли вход в мастерскую."
+        },
+        {
+          "speaker": "elder",
+          "text": "Архитектор, люди мёрзнут. Дети не спят от холода. Вы забрали нашу энергию ради какого-то эксперимента с незнакомцем. Кто он такой? Почему мы должны ему доверять? Верните электричество — сейчас.",
+          "choices": null
+        },
+        {
+          "speaker": "medic",
+          "text": "Лев, у меня в лазарете тоже холодно. Но если узел сдохнет через месяц — будет ещё хуже. Архитектор, я с вами, но людям нужно объяснение.",
+          "choices": [
+            {
+              "id": "ch2_s3_c1",
+              "text": "Лев, я слышу вас. Давайте вернём энергию на жилые модули и остановим эксперимент до лучших времён. Григорий может работать, когда появятся лишние ресурсы.",
+              "type": "conservative",
+              "scores": {
+                "cognitive_disruption": -2,
+                "tech_vision": -1,
+                "discovery": 0,
+                "transformational_leadership": -2,
+                "exec_power": -1,
+                "adaptive_resilience": -2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": -2
+              },
+              "weight": 2.5,
+              "next_scene": "ch2_s4_prototype_test",
+              "consequence_text": "Эксперимент остановлен. Григорий разочарован и уходит через два дня. Вы потеряли ресурсы, время и единственного эксперта."
+            },
+            {
+              "id": "ch2_s3_c2",
+              "text": "Лев, я понимаю. Но дайте мне три дня. Три дня — и я покажу вам, ради чего мы это делаем. Если через три дня Григорий не покажет результат — я лично верну всё назад и признаю ошибку.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 2,
+                "exec_power": 1,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 1
+              },
+              "weight": 1.5,
+              "next_scene": "ch2_s4_prototype_test",
+              "consequence_text": "Вы поставили на кон свою репутацию. Лев соглашается — три дня. Часы тикают."
+            },
+            {
+              "id": "ch2_s3_c3",
+              "text": "Лев, пойдём в мастерскую — я хочу, чтобы вы сами увидели, что делает Григорий. Пусть люди видят — мы не прячем ничего. Прозрачность — лучший ответ на страх.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 1,
+                "transformational_leadership": 2,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 1,
+                "self_renewal": 0
+              },
+              "weight": 1.5,
+              "next_scene": "ch2_s4_prototype_test",
+              "consequence_text": "Лев видит работу Григория — кабели, схемы, прототип. Он не понимает деталей, но видит серьёзность. «Ладно. Но я хочу ежедневные отчёты.»"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s4_prototype_test",
+      "background": "workshop_night",
+      "characters": ["engineer", "npc_technician"],
+      "events_before": {
+        "day_change": -3,
+        "energy": -3,
+        "notification": "Григорий заканчивает прототип. Первое испытание."
+      },
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "Мастерская. Глубокая ночь. Григорий, Кира и вы стоите перед небольшим устройством, подключённым к пробуренной скважине. Это миниатюрная версия термального генератора — если сработает, можно будет строить полноразмерный."
+        },
+        {
+          "speaker": "npc_technician",
+          "text": "Я готов. Но предупреждаю — при включении возможен выброс пара. В лаборатории именно это уничтожило два прототипа. Проблема в клапане давления — мы модифицировали его, но... Я не могу гарантировать. 70 на 30, что сработает.",
+          "choices": null
+        },
+        {
+          "speaker": "engineer",
+          "text": "70 на 30 — это лучше, чем ноль шансов с нашим узлом. Но если рванёт — мы потеряем мастерскую. А значит — вообще всё.",
+          "choices": [
+            {
+              "id": "ch2_s4_c1",
+              "text": "Слишком рискованно. Григорий, ещё раз проверь клапан. Давайте перенесём испытание на два дня и проведём дополнительные расчёты.",
+              "type": "bureaucratic",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": -1,
+                "transformational_leadership": 0,
+                "exec_power": -2,
+                "adaptive_resilience": -1,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 0
+              },
+              "weight": 1.5,
+              "next_scene": "ch2_s5_old_node_failure",
+              "consequence_text": "Ещё два дня. Григорий перепроверяет. Кира нервничает — узел может не дождаться. Время утекает."
+            },
+            {
+              "id": "ch2_s4_c2",
+              "text": "Включай. Я здесь, Кира здесь. Если что-то пойдёт не так — мы выключим вручную. Но мы не можем ждать идеальных условий.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 1,
+                "discovery": 1,
+                "transformational_leadership": 1,
+                "exec_power": 2,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 1
+              },
+              "weight": 3.0,
+              "next_scene": "ch2_s5_old_node_failure",
+              "consequence_text": "Григорий нажимает кнопку. Шипение, вибрация, облако пара... и ровный гул. Диод горит зелёным. Прототип работает. Кира сжимает кулак: «Есть!»"
+            },
+            {
+              "id": "ch2_s4_c3",
+              "text": "Подожди. Давай вынесем прототип за пределы мастерской. Если рванёт — потеряем устройство, но не мастерскую. Стоит потратить час на перенос.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 1,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 1,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s5_old_node_failure",
+              "consequence_text": "Разумная предосторожность. Прототип переносят на площадку за мастерской. Час потрачен, но мастерская защищена. Запуск проходит успешно — с небольшим выбросом пара, который снёс бы стеллаж с инструментами."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s5_old_node_failure",
+      "background": "energy_node_critical",
+      "characters": ["engineer", "elder", "medic"],
+      "events_before": {
+        "day_change": -4,
+        "energy": -15,
+        "water": -10,
+        "people_morale": -8,
+        "notification": "КРИТИЧЕСКОЕ СОБЫТИЕ: Основной энергоузел аварийно остановился. Поселение без электричества."
+      },
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "День 60. То, чего вы боялись, произошло раньше прогноза. Основной энергоузел аварийно остановился. Всё поселение без электричества. Водяные насосы не работают. Морозилка с продуктами размораживается."
+        },
+        {
+          "speaker": "engineer",
+          "text": "Главный контур сгорел полностью. Ремонт невозможен — нужны детали, которых у нас нет. Узел мёртв. У нас есть аккумуляторный резерв на 48 часов — потом полная темнота.",
+          "choices": null
+        },
+        {
+          "speaker": "elder",
+          "text": "Боже мой... Что мы скажем людям? Мы потратили ресурсы на этот эксперимент — а теперь узел мёртв.",
+          "choices": null
+        },
+        {
+          "speaker": "medic",
+          "text": "У меня в лазарете двое на аппаратах. Без электричества они умрут через 6 часов.",
+          "choices": [
+            {
+              "id": "ch2_s5_c1",
+              "text": "Кира, перенаправь весь аккумуляторный резерв на лазарет. Остальным — свечи и одеяла. Марк, срочно ищи запчасти для узла — обойди все руины в радиусе дня пути.",
+              "type": "conservative",
+              "scores": {
+                "cognitive_disruption": -1,
+                "tech_vision": -1,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 1,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 0,
+                "self_renewal": -1
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s6_scale_decision",
+              "consequence_text": "Лазарет работает. Но через 48 часов резерв исчерпан. Марк нашёл несколько деталей — их хватит на 5-7 дней работы узла в минимальном режиме."
+            },
+            {
+              "id": "ch2_s5_c2",
+              "text": "Григорий — твой прототип. Можно его подключить к лазарету напрямую? Прямо сейчас. Не идеально, не по протоколу — но как аварийный источник.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 2,
+                "tech_vision": 2,
+                "discovery": 0,
+                "transformational_leadership": 1,
+                "exec_power": 2,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 1
+              },
+              "weight": 3.0,
+              "next_scene": "ch2_s6_scale_decision",
+              "consequence_text": "Григорий и Кира работают бешено. Через 3 часа прототип подключён к лазарету. Мощности хватает на медоборудование и освещение. Это не полное решение — но пациенты живы. И все в поселении видят: новая технология работает."
+            },
+            {
+              "id": "ch2_s5_c3",
+              "text": "Лев, собирай людей. Разделим все задачи: одна группа — на аккумуляторы для лазарета, другая — помогает Григорию масштабировать прототип, третья — добывает материалы. Действуем одновременно.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 1,
+                "exec_power": 2,
+                "adaptive_resilience": 1,
+                "ecosystem_intelligence": 1,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s6_scale_decision",
+              "consequence_text": "Параллельная работа. Не все направления одинаково успешны, но ни одно не провалено. Прототип подключён через 8 часов. Лазарет держится на аккумуляторах до этого момента."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s6_scale_decision",
+      "background": "command_room",
+      "characters": ["engineer", "npc_technician", "elder", "trader"],
+      "events_before": {
+        "day_change": -3,
+        "energy": 15,
+        "people_morale": 5,
+        "notification": "Прототип стабильно работает третий день. Нужно решение о масштабировании."
+      },
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "Совещание. Прототип работает трое суток. Он питает лазарет и штаб. Вопрос на столе: что дальше?"
+        },
+        {
+          "speaker": "npc_technician",
+          "text": "Прототип — это доказательство концепции. Чтобы обеспечить всё поселение, нужен полноразмерный генератор. Строить его — три недели и все оставшиеся ресурсы. Альтернатива — построить три прототипа поменьше. Быстрее, дешевле, но суммарная мощность ниже.",
+          "choices": null
+        },
+        {
+          "speaker": "trader",
+          "text": "А что если продать эту технологию? Я знаю два поселения, которые заплатят за рабочий генератор. Мы получим ресурсы, которых нам не хватает.",
+          "choices": null
+        },
+        {
+          "speaker": "elder",
+          "text": "Продать?! У нас самих еле работает — а мы будем торговать?",
+          "choices": [
+            {
+              "id": "ch2_s6_c1",
+              "text": "Григорий, строим полноразмерный генератор. Три недели — это укладывается в наш дедлайн. Все ресурсы — на один надёжный источник.",
+              "type": "conservative",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 1,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 1,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": -1,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s7_chapter_end",
+              "consequence_text": "Все силы на большой генератор. Ставка высока — если что-то пойдёт не так, резервного плана нет."
+            },
+            {
+              "id": "ch2_s6_c2",
+              "text": "Рустам, ты гений. Мы не продаём генератор — мы продаём знание. Григорий учит их техников, они платят ресурсами. Мы создаём сеть, а не просто продукт.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 2,
+                "tech_vision": 2,
+                "discovery": 1,
+                "transformational_leadership": 1,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 3,
+                "self_renewal": 1
+              },
+              "weight": 3.0,
+              "next_scene": "ch2_s7_chapter_end",
+              "consequence_text": "Экосистемное мышление. Рустам оживляется. Лев потрясён. Григорий кивает: «Если я обучу двоих — они обучат ещё четверых. Через месяц у каждого поселения будет свой генератор.»"
+            },
+            {
+              "id": "ch2_s6_c3",
+              "text": "Три маленьких прототипа. Быстрее, безопаснее, и если один выйдет из строя — два других продолжат работать. Распределённая система надёжнее одной точки отказа.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 1,
+                "tech_vision": 1,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 1,
+                "adaptive_resilience": 2,
+                "ecosystem_intelligence": 0,
+                "self_renewal": 0
+              },
+              "weight": 2.0,
+              "next_scene": "ch2_s7_chapter_end",
+              "consequence_text": "Распределённая архитектура. Кира соглашается: «Одна точка отказа нас уже подвела. Три — это устойчивость». Григорий предлагает разные конфигурации для разных зон."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2_s7_chapter_end",
+      "background": "settlement_dawn",
+      "characters": [],
+      "dialogues": [
+        {
+          "speaker": "narrator",
+          "text": "День 55. Старый энергоузел мёртв. Но в мастерской горит новый свет — термальный генератор Григория. Маленький, нестабильный, но настоящий. Поселение прошло через точку невозврата: старая энергетическая модель больше невозможна. Теперь вопрос — как масштабировать новую, не разрушив то, что осталось. Впереди испытание на ограниченном масштабе: прежде чем ставить всё на новую технологию, нужно доказать, что она работает в реальных условиях."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Конец Главы 2. Старый мир энергетики мёртв. Новый — ещё не рождён."
+        }
+      ]
+    }
+  ]
+}

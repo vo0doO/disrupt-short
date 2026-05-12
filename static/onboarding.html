@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISRUPT — Введение</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #0f1923;
+    color: #dfe6e9;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Letterbox bars */
+.letterbox-top, .letterbox-bottom {
+    position: fixed;
+    left: 0; right: 0;
+    height: 0px;
+    background: #000;
+    z-index: 100;
+}
+.letterbox-top { top: 0; }
+.letterbox-bottom { bottom: 0; }
+
+/* Ember particles */
+.embers {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+.ember {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fdcb6e;
+    opacity: 0;
+    animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
+}
+
+/* Scene container */
+.scene {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    padding: 40px;
+}
+.scene.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Background glow */
+.bg-glow {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(225,112,85,0.15) 0%, transparent 60%);
+    z-index: 1;
+}
+
+/* Typography */
+h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: #dfe6e9;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(225,112,85,0.3);
+}
+.subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: #b2bec3;
+    text-align: center;
+    max-width: 700px;
+    line-height: 1.6;
+}
+.accent { color: #e17055; }
+.amber { color: #fdcb6e; }
+
+/* Scene 2: Hex grid */
+.hex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 30px 0;
+    max-width: 300px;
+}
+.hex-cell {
+    width: 50px;
+    height: 50px;
+    background: rgba(45,52,54,0.6);
+    border: 1px solid rgba(99,110,114,0.4);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: all 0.5s ease;
+}
+.hex-cell.center {
+    background: rgba(225,112,85,0.4);
+    border-color: #e17055;
+    box-shadow: 0 0 20px rgba(225,112,85,0.3);
+    animation: pulse-hex 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hex {
+    0%, 100% { box-shadow: 0 0 20px rgba(225,112,85,0.3); }
+    50% { box-shadow: 0 0 40px rgba(225,112,85,0.6); }
+}
+
+/* Scene 3: Countdown */
+.countdown-number {
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    color: #fdcb6e;
+    text-shadow: 0 0 60px rgba(253,203,110,0.4);
+    animation: pulse-count 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-count {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.resources {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.resource {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fade-in 0.5s ease forwards;
+}
+.resource:nth-child(1) { animation-delay: 0.3s; }
+.resource:nth-child(2) { animation-delay: 0.6s; }
+.resource:nth-child(3) { animation-delay: 0.9s; }
+.resource:nth-child(4) { animation-delay: 1.2s; }
+
+.resource-icon { font-size: 2rem; }
+.resource-name { font-size: 0.85rem; color: #b2bec3; }
+.resource-bar {
+    width: 60px;
+    height: 4px;
+    background: rgba(99,110,114,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.resource-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e17055, #fdcb6e);
+    width: 0%;
+    animation: fill-bar 1s ease forwards;
+    animation-delay: inherit;
+}
+
+@keyframes fill-bar {
+    to { width: 70%; }
+}
+@keyframes fade-in {
+    to { opacity: 1; }
+}
+
+/* Scene 4: Action cards */
+.actions {
+    display: flex;
+    gap: 20px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.action-card {
+    background: rgba(26,42,58,0.8);
+    border: 1px solid rgba(225,112,85,0.3);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    width: 160px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slide-up 0.6s ease forwards;
+}
+.action-card:nth-child(1) { animation-delay: 0.2s; }
+.action-card:nth-child(2) { animation-delay: 0.5s; }
+.action-card:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes slide-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.action-icon { font-size: 2.5rem; margin-bottom: 10px; }
+.action-name { font-size: 1rem; color: #dfe6e9; font-weight: 600; }
+
+/* Scene 5: Begin button */
+.silhouette {
+    width: 100%;
+    max-width: 700px;
+    height: 80px;
+    background: linear-gradient(to top, rgba(225,112,85,0.2), transparent);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    margin-bottom: 40px;
+}
+
+.btn-start {
+    padding: 18px 60px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #e17055, #d63031);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(225,112,85,0.4);
+    animation: glow-btn 2s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+.btn-start:hover {
+    transform: scale(1.05);
+}
+
+@keyframes glow-btn {
+    0%, 100% { box-shadow: 0 0 30px rgba(225,112,85,0.4); }
+    50% { box-shadow: 0 0 60px rgba(225,112,85,0.7); }
+}
+
+/* Skip button */
+.btn-skip {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: #636e72;
+    background: transparent;
+    border: 1px solid rgba(99,110,114,0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 200;
+    transition: color 0.3s, border-color 0.3s;
+}
+.btn-skip:hover {
+    color: #dfe6e9;
+    border-color: #dfe6e9;
+}
+
+/* Scene progress dots */
+.progress-dots {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(99,110,114,0.4);
+    transition: all 0.3s ease;
+}
+.dot.active {
+    background: #e17055;
+    box-shadow: 0 0 10px rgba(225,112,85,0.5);
+}
+
+/* Scene 1 enhancements */
+.scene1-year {
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    color: rgba(225,112,85,0.15);
+    position: absolute;
+    top: 15%;
+    letter-spacing: 0.2em;
+    user-select: none;
+}
+.scene1-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e17055, transparent);
+    margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+
+<div class="bg-glow"></div>
+
+<!-- Ember particles -->
+<div class="embers" id="embers"></div>
+
+<!-- Skip button -->
+<button class="btn-skip" onclick="goToScene(4)">Пропустить ▸</button>
+
+<!-- Progress dots -->
+<div class="progress-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<!-- Scene 1: The World Has Changed -->
+<div class="scene active" id="scene-0">
+    <div class="scene1-year">2089</div>
+    <h1><span class="accent">Мир</span> изменился</h1>
+    <div class="scene1-divider"></div>
+    <p class="subtitle">
+        Однажды всё остановилось. <span class="amber">Энергетические сети погасли</span>, климатические станции замолчали, связь оборвалась. Цивилизация, какой мы её знали, <span class="accent">перестала существовать.</span>
+    </p>
+    <p class="subtitle" style="margin-top:16px; font-style:italic; opacity:0.7;">
+        Но те, кто выжил — начали строить заново.
+    </p>
+</div>
+
+<!-- Scene 2: Your Settlement -->
+<div class="scene" id="scene-1">
+    <h1>Поселение <span class="accent">«Рассвет»</span></h1>
+    <div class="hex-container">
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell center"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+    </div>
+    <p class="subtitle">
+        Тридцать модулей, мастерская, старый энергоузел. Совет направил вас сюда — возглавить группу Архитекторов. Люди устали от экспериментов. Старейшина Лев ждёт вас у входа.
+    </p>
+</div>
+
+<!-- Scene 3: The Storm -->
+<div class="scene" id="scene-2">
+    <div class="countdown-number">30</div>
+    <h1>дней до <span class="amber">сезона бурь</span></h1>
+    <p class="subtitle" style="margin-top: 30px;">
+        Разведчики принесли тревожные вести — буря идёт. Энергоузел барахлит, запасы тают, мастерская перегружена. Текущая система поселения не выдержит. <span class="accent">Чтобы выжить — придётся всё изменить.</span>
+    </p>
+</div>
+
+<!-- Scene 4: The Choice -->
+<div class="scene" id="scene-3">
+    <h1>Вам предстоит <span class="accent">выбирать</span></h1>
+    <p class="subtitle" style="margin-top: 20px;">
+        Чинить старое — или рискнуть и создать новое? Закрыться от мира — или искать союзников? Слушать осторожных — или довериться интуиции?<br><br><span class="amber">Здесь нет подсказок. Здесь есть только последствия.</span>
+    </p>
+</div>
+
+<!-- Scene 5: Begin -->
+<div class="scene" id="scene-4">
+    <div class="silhouette"></div>
+    <h1>Нет правильных ответов</h1>
+    <p class="subtitle" style="margin-bottom:40px">Есть только <span class="accent">ваши решения</span>.<br>И то, кем вы станете, принимая их.</p>
+    <button class="btn-start" id="btn-start-game">НАЧАТЬ</button>
+</div>
+
+<script>
+// Create ember particles
+(function createEmbers() {
+    var container = document.getElementById('embers');
+    for (var i = 0; i < 25; i++) {
+        var ember = document.createElement('div');
+        ember.className = 'ember';
+        ember.style.left = Math.random() * 100 + '%';
+        ember.style.animationDuration = (6 + Math.random() * 8) + 's';
+        ember.style.animationDelay = Math.random() * 10 + 's';
+        ember.style.width = (2 + Math.random() * 4) + 'px';
+        ember.style.height = ember.style.width;
+        if (Math.random() > 0.5) ember.style.background = '#e17055';
+        container.appendChild(ember);
+    }
+})();
+
+// Scene management
+var currentScene = 0;
+var totalScenes = 5;
+var autoTimer = null;
+
+function goToScene(n) {
+    if (n < 0 || n >= totalScenes) return;
+    var scenes = document.querySelectorAll('.scene');
+    var dots = document.querySelectorAll('.dot');
+    for (var i = 0; i < scenes.length; i++) scenes[i].classList.remove('active');
+    for (var i = 0; i < dots.length; i++) dots[i].classList.remove('active');
+    document.getElementById('scene-' + n).classList.add('active');
+    dots[n].classList.add('active');
+    currentScene = n;
+    if (n === totalScenes - 1) stopAuto();
+}
+
+function nextScene() {
+    if (currentScene < totalScenes - 1) {
+        goToScene(currentScene + 1);
+    } else {
+        stopAuto();
+    }
+}
+
+function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+}
+
+// Auto-advance every 7 seconds
+autoTimer = setInterval(nextScene, 11000);
+
+// Click anywhere to advance (except on the start button)
+document.addEventListener('click', function(e) {
+    if (e.target.id === 'btn-start-game') return;
+    if (e.target.classList.contains('btn-skip')) return;
+    if (currentScene < totalScenes - 1) {
+        stopAuto();
+        nextScene();
+        autoTimer = setInterval(nextScene, 11000);
+    }
+});
+
+// START button — complete onboarding
+function completeOnboarding() {
+    console.log('Onboarding: START clicked');
+    // Set flag
+    try { localStorage.setItem('disrupt_short_onboarding_done', '1'); } catch(e) {}
+    // Method 1: postMessage
+    try { window.parent.postMessage('onboarding_complete', '*'); } catch(e) {}
+    // Method 2: direct parent DOM (same origin)
+    try {
+        var overlay = window.parent.document.getElementById('onboarding-overlay');
+        if (overlay) overlay.style.display = 'none';
+        if (window.parent.showPage) window.parent.showPage('game');
+        if (window.parent.startGame) window.parent.startGame();
+    } catch(e) {}
+    // Method 3: top-level (in case nested)
+    try {
+        var overlay2 = window.top.document.getElementById('onboarding-overlay');
+        if (overlay2) overlay2.style.display = 'none';
+    } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('btn-start-game');
+    if (btn) btn.addEventListener('click', completeOnboarding);
+});
+</script>
+</body>
+</html>

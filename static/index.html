@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISRUPT — Симуляция дизрапт-потенциала</title>
+    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-logo">DISRUPT</div>
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- Auth Page -->
+        <div id="page-auth" class="page">
+            <div class="auth-bg">
+                <div class="auth-particles" id="auth-particles"></div>
+            </div>
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-logo">⚡</div>
+                    <h1 class="auth-title">DISRUPT</h1>
+                    <p class="auth-subtitle">Симуляция оценки дизрапт-потенциала</p>
+                    <form id="auth-form" autocomplete="off">
+                        <div class="input-group">
+                            <input type="text" id="auth-username" placeholder=" " required autocomplete="username">
+                            <label for="auth-username">Имя пользователя</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="auth-password" placeholder=" " required autocomplete="current-password">
+                            <label for="auth-password">Пароль</label>
+                        </div>
+                        <div class="input-group" id="fullname-group" style="display:none;">
+                            <input type="text" id="auth-fullname" placeholder=" ">
+                            <label for="auth-fullname">ФИО (для отчёта)</label>
+                        </div>
+                        <button type="submit" id="btn-login" class="btn-auth btn-primary-auth">Войти</button>
+                        <button type="button" id="btn-register" class="btn-auth btn-secondary-auth">Регистрация</button>
+                        <p id="auth-error" class="auth-error"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+        <div id="page-game" class="page">
+            <!-- Top HUD -->
+            <div class="game-hud">
+                <div class="hud-left">
+                    <span class="chapter-badge" id="game-chapter">Глава 1</span>
+                    <button id="btn-game-logout" class="btn-logout-small" title="Выйти" onclick="logout()">⏻</button>
+                </div>
+                <div class="hud-center">
+                    <div class="day-counter">
+                        <span class="day-label">До бурь</span>
+                        <span class="day-number" id="hud-day">90</span>
+                        <span class="day-label">дней</span>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="resource" title="Энергия">
+                        <div class="resource-icon">⚡</div>
+                        <div class="resource-bar"><div class="resource-fill energy" id="bar-energy" style="width:60%"></div></div>
+                        <span class="resource-val" id="hud-energy">60</span>
+                    </div>
+                    <div class="resource" title="Вода">
+                        <div class="resource-icon">💧</div>
+                        <div class="resource-bar"><div class="resource-fill water" id="bar-water" style="width:70%"></div></div>
+                        <span class="resource-val" id="hud-water">70</span>
+                    </div>
+                    <div class="resource" title="Мораль">
+                        <div class="resource-icon">❤️</div>
+                        <div class="resource-bar"><div class="resource-fill morale" id="bar-morale" style="width:50%"></div></div>
+                        <span class="resource-val" id="hud-morale">50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scene Area -->
+            <div class="game-main">
+                <div class="scene-container" id="scene-container">
+                    <div class="scene-bg" id="scene-bg">
+                        <div class="scene-overlay"></div>
+                        <div class="scene-particles" id="scene-particles"></div>
+                    </div>
+                    <div class="characters-area" id="scene-characters"></div>
+                    <!-- Chapter transition overlay -->
+                    <div class="chapter-transition hidden" id="chapter-transition">
+                        <div class="chapter-transition-content">
+                            <div class="chapter-number" id="transition-chapter-num"></div>
+                            <div class="chapter-name" id="transition-chapter-name"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dialogue Panel -->
+                <div class="dialogue-panel" id="dialogue-panel">
+                    <div class="dialogue-inner">
+                        <div class="speaker-avatar" id="speaker-avatar"></div>
+                        <div class="dialogue-content">
+                            <div class="speaker-name" id="speaker-name"></div>
+                            <div class="dialogue-text" id="dialogue-text"></div>
+                            <div class="dialogue-continue hidden" id="dialogue-continue">Нажмите, чтобы продолжить ▸</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Choices -->
+                <div class="choices-panel" id="game-choices"></div>
+
+                <!-- Consequence toast -->
+                <div class="consequence-toast hidden" id="game-consequence"></div>
+            </div>
+
+            <!-- Bottom progress -->
+            <div class="game-footer">
+                <div class="progress-track">
+                    <div class="progress-chapters" id="progress-chapters"></div>
+                    <div class="progress-bar-full"><div class="progress-fill-bar" id="progress-fill"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Page -->
+            <div id="page-report" class="page">
+        <div id="report-content"></div>
+    </div>
+
+        <!-- Admin Page -->
+        <div id="page-admin" class="page">
+            <div class="admin-page">
+                <div class="admin-header">
+                    <h1>🛠️ Панель методолога</h1>
+                    <button id="btn-admin-logout" class="btn-action btn-back">Выйти</button>
+                </div>
+                <div class="admin-stats-row" id="admin-stats"></div>
+                <div class="admin-avg-scores" id="admin-avg-scores"></div>
+                <div class="admin-section">
+                    <h2>Участники</h2>
+                    <div class="admin-search">
+                        <input type="text" id="admin-search" placeholder="Поиск по имени...">
+                    </div>
+                    <div class="admin-participants" id="admin-participants"></div>
+                </div>
+                <!-- Detail modal -->
+                <div class="modal-overlay hidden" id="modal-overlay">
+                    <div class="modal-content" id="modal-content">
+                        <button class="modal-close" id="modal-close">✕</button>
+                        <div id="modal-body"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=6"></script>
+    <script src="js/game.js?v=21"></script>
+    <script src="js/report.js?v=200"></script>
+    <script src="js/admin.js?v=3"></script>
+
+<!-- Onboarding overlay -->
+
+<!-- INLINE ONBOARDING (no iframe) -->
+<div id="onboarding-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:9999; background:#0f1923; overflow:hidden;">
+<style>
+
+#onboarding-overlay * { margin: 0; padding: 0; box-sizing: border-box; }
+
+#onboarding-overlay {
+    background: #0f1923;
+    color: #dfe6e9;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Letterbox bars */
+#onboarding-overlay .letterbox-top, #onboarding-overlay .letterbox-bottom {
+    position: fixed;
+    left: 0; right: 0;
+    height: 0px;
+    background: #000;
+    z-index: 100;
+}
+#onboarding-overlay .letterbox-top { top: 0; }
+#onboarding-overlay .letterbox-bottom { bottom: 0; }
+
+/* Ember particles */
+#onboarding-overlay #onboarding-overlay .embers {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 50;
+}
+#onboarding-overlay .ember {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fdcb6e;
+    opacity: 0;
+    animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
+}
+
+/* Scene container */
+#onboarding-overlay .scene {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+    padding: 40px;
+}
+#onboarding-overlay .scene.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Background glow */
+#onboarding-overlay .bg-glow {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(225,112,85,0.15) 0%, transparent 60%);
+    z-index: 1;
+}
+
+/* Typography */
+#onboarding-overlay h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: #dfe6e9;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(225,112,85,0.3);
+}
+#onboarding-overlay .subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: #b2bec3;
+    text-align: center;
+    max-width: 700px;
+    line-height: 1.6;
+}
+#onboarding-overlay .accent { color: #e17055; }
+#onboarding-overlay .amber { color: #fdcb6e; }
+
+/* Scene 2: Hex grid */
+#onboarding-overlay .hex-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 30px 0;
+    max-width: 300px;
+}
+#onboarding-overlay .hex-cell {
+    width: 50px;
+    height: 50px;
+    background: rgba(45,52,54,0.6);
+    border: 1px solid rgba(99,110,114,0.4);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: all 0.5s ease;
+}
+#onboarding-overlay .hex-cell.center {
+    background: rgba(225,112,85,0.4);
+    border-color: #e17055;
+    box-shadow: 0 0 20px rgba(225,112,85,0.3);
+    animation: pulse-hex 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hex {
+    0%, 100% { box-shadow: 0 0 20px rgba(225,112,85,0.3); }
+    50% { box-shadow: 0 0 40px rgba(225,112,85,0.6); }
+}
+
+/* Scene 3: Countdown */
+#onboarding-overlay .countdown-number {
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 900;
+    color: #fdcb6e;
+    text-shadow: 0 0 60px rgba(253,203,110,0.4);
+    animation: pulse-count 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-count {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#onboarding-overlay #onboarding-overlay .resources {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#onboarding-overlay .resource {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fade-in 0.5s ease forwards;
+}
+#onboarding-overlay .resource:nth-child(1) { animation-delay: 0.3s; }
+#onboarding-overlay .resource:nth-child(2) { animation-delay: 0.6s; }
+#onboarding-overlay .resource:nth-child(3) { animation-delay: 0.9s; }
+#onboarding-overlay .resource:nth-child(4) { animation-delay: 1.2s; }
+
+#onboarding-overlay .resource-icon { font-size: 2rem; }
+#onboarding-overlay .resource-name { font-size: 0.85rem; color: #b2bec3; }
+#onboarding-overlay .resource-bar {
+    width: 60px;
+    height: 4px;
+    background: rgba(99,110,114,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+#onboarding-overlay .resource-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e17055, #fdcb6e);
+    width: 0%;
+    animation: fill-bar 1s ease forwards;
+    animation-delay: inherit;
+}
+
+@keyframes fill-bar {
+    to { width: 70%; }
+}
+@keyframes fade-in {
+    to { opacity: 1; }
+}
+
+/* Scene 4: Action cards */
+#onboarding-overlay .actions {
+    display: flex;
+    gap: 20px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#onboarding-overlay .action-card {
+    background: rgba(26,42,58,0.8);
+    border: 1px solid rgba(225,112,85,0.3);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    width: 160px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slide-up 0.6s ease forwards;
+}
+#onboarding-overlay .action-card:nth-child(1) { animation-delay: 0.2s; }
+#onboarding-overlay .action-card:nth-child(2) { animation-delay: 0.5s; }
+#onboarding-overlay .action-card:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes slide-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.action-icon { font-size: 2.5rem; margin-bottom: 10px; }
+.action-name { font-size: 1rem; color: #dfe6e9; font-weight: 600; }
+
+/* Scene 5: Begin button */
+#onboarding-overlay .silhouette {
+    width: 100%;
+    max-width: 700px;
+    height: 80px;
+    background: linear-gradient(to top, rgba(225,112,85,0.2), transparent);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    margin-bottom: 40px;
+}
+
+#onboarding-overlay .btn-start {
+    position: relative;
+    z-index: 9999;
+    padding: 18px 60px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #e17055, #d63031);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(225,112,85,0.4);
+    animation: glow-btn 2s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+#onboarding-overlay .btn-start:hover {
+    transform: scale(1.05);
+}
+
+@keyframes glow-btn {
+    0%, 100% { box-shadow: 0 0 30px rgba(225,112,85,0.4); }
+    50% { box-shadow: 0 0 60px rgba(225,112,85,0.7); }
+}
+
+/* Skip button */
+#onboarding-overlay .btn-skip {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    color: #636e72;
+    background: transparent;
+    border: 1px solid rgba(99,110,114,0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 200;
+    transition: color 0.3s, border-color 0.3s;
+}
+#onboarding-overlay .btn-skip:hover {
+    color: #dfe6e9;
+    border-color: #dfe6e9;
+}
+
+/* Scene progress dots */
+#onboarding-overlay .progress-dots {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+#onboarding-overlay .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(99,110,114,0.4);
+    transition: all 0.3s ease;
+}
+#onboarding-overlay .dot.active {
+    background: #e17055;
+    box-shadow: 0 0 10px rgba(225,112,85,0.5);
+}
+
+/* Scene 1 enhancements */
+#onboarding-overlay .scene1-year {
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    color: rgba(225,112,85,0.15);
+    position: absolute;
+    top: 15%;
+    letter-spacing: 0.2em;
+    user-select: none;
+}
+#onboarding-overlay .scene1-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e17055, transparent);
+    margin: 20px 0;
+}
+
+#onboarding-overlay {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    color: #dfe6e9;
+}
+</style>
+<div class="bg-glow"></div>
+
+<!-- Ember particles -->
+<div class="embers" id="embers"></div>
+
+<!-- Skip button -->
+<button class="btn-skip" onclick="goToScene(4)">Пропустить ▸</button>
+
+<!-- Progress dots -->
+<div class="progress-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+</div>
+
+<!-- Scene 1: The World Has Changed -->
+<div class="scene active" id="ob-scene-0">
+    <div class="scene1-year">2089</div>
+    <h1><span class="accent">Мир</span> изменился</h1>
+    <div class="scene1-divider"></div>
+    <p class="subtitle">
+        Однажды всё остановилось. <span class="amber">Энергетические сети погасли</span>, климатические станции замолчали, связь оборвалась. Цивилизация, какой мы её знали, <span class="accent">перестала существовать.</span>
+    </p>
+    <p class="subtitle" style="margin-top:16px; font-style:italic; opacity:0.7;">
+        Но те, кто выжил — начали строить заново.
+    </p>
+</div>
+
+<!-- Scene 2: Your Settlement -->
+<div class="scene" id="ob-scene-1">
+    <h1>Поселение <span class="accent">«Рассвет»</span></h1>
+    <div class="hex-container">
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell center"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+        <div class="hex-cell"></div>
+    </div>
+    <p class="subtitle">
+        Тридцать модулей, мастерская, старый энергоузел. Вы — Архитектор. Совет направил вас сюда — возглавить группу. Люди устали от экспериментов. Старейшина Лев ждёт вас у входа.
+    </p>
+</div>
+
+<!-- Scene 3: The Storm -->
+<div class="scene" id="ob-scene-2">
+    <div class="countdown-number">90</div>
+    <h1>дней до <span class="amber">сезона бурь</span></h1>
+    <p class="subtitle" style="margin-top: 30px;">
+        Разведчики принесли тревожные вести — буря идёт. Энергоузел барахлит, запасы тают, мастерская перегружена. Текущая система поселения не выдержит. <span class="accent">Чтобы выжить — придётся всё изменить.</span>
+    </p>
+</div>
+
+<!-- Scene 4: The Choice -->
+<div class="scene" id="ob-scene-3">
+    <h1>Вам предстоит <span class="accent">выбирать</span></h1>
+    <p class="subtitle" style="margin-top: 20px;">
+        Чинить старое — или рискнуть и создать новое? Закрыться от мира — или искать союзников? Слушать осторожных — или довериться интуиции?<br><br><span class="amber">Здесь нет подсказок. Здесь есть только последствия.</span>
+    </p>
+</div>
+
+<!-- Scene 5: Begin -->
+<div class="scene" id="ob-scene-4">
+    <div class="silhouette"></div>
+    <h1>Нет правильных ответов</h1>
+    <p class="subtitle" style="margin-bottom:40px">Есть только <span class="accent">ваши решения</span>.<br>И то, кем вы станете, принимая их.</p>
+    <button class="btn-start" id="btn-start-game" onclick="completeOnboarding()">НАЧАТЬ</button>
+</div>
+<script>
+// Onboarding v5 — bulletproof
+var obCur = 0, obTotal = 5, obTimer = null;
+
+window.goToScene = function(n) {
+    if (n < 0 || n >= obTotal) return;
+    var scenes = document.querySelectorAll('#onboarding-overlay [id^="ob-scene-"]');
+    var dots = document.querySelectorAll('#onboarding-overlay .dot');
+    for (var i = 0; i < scenes.length; i++) { scenes[i].classList.remove('active'); }
+    for (var i = 0; i < dots.length; i++) { dots[i].classList.remove('active'); }
+    if (scenes[n]) scenes[n].classList.add('active');
+    if (dots[n]) dots[n].classList.add('active');
+    obCur = n;
+    if (n >= obTotal - 1 && obTimer) { clearInterval(obTimer); obTimer = null; }
+    console.log('onboarding: scene ' + n);
+};
+
+window.startOnboarding = function() {
+    console.log('startOnboarding called');
+    obCur = 0;
+    goToScene(0);
+    if (obTimer) clearInterval(obTimer);
+    obTimer = setInterval(function() {
+        if (obCur < obTotal - 1) { goToScene(obCur + 1); }
+        else { clearInterval(obTimer); obTimer = null; }
+    }, 12000);
+};
+
+window.completeOnboarding = function() {
+    console.log('completeOnboarding called');
+    if (obTimer) { clearInterval(obTimer); obTimer = null; }
+    try { localStorage.setItem('disrupt_short_onboarding_done', '1'); } catch(e) {}
+    var ov = document.getElementById('onboarding-overlay');
+    if (ov) ov.style.display = 'none';
+    if (typeof startGame === 'function') { startGame(); }
+    else if (typeof showPage === 'function') { showPage('game'); }
+};
+
+// Click overlay to advance (but not on buttons)
+document.addEventListener('click', function(e) {
+    var ov = document.getElementById('onboarding-overlay');
+    if (!ov || ov.style.display === 'none') return;
+    if (!ov.contains(e.target)) return;
+    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+    if (obCur < obTotal - 1) {
+        if (obTimer) clearInterval(obTimer);
+        goToScene(obCur + 1);
+        obTimer = setInterval(function() {
+            if (obCur < obTotal - 1) goToScene(obCur + 1);
+            else { clearInterval(obTimer); obTimer = null; }
+        }, 12000);
+    }
+});
+
+// Embers
+(function() {
+    var c = document.getElementById('embers');
+    if (!c) return;
+    for (var i = 0; i < 25; i++) {
+        var e = document.createElement('div');
+        e.className = 'ember';
+        e.style.left = Math.random()*100 + '%';
+        e.style.animationDuration = (6+Math.random()*8) + 's';
+        e.style.animationDelay = Math.random()*10 + 's';
+        e.style.width = (2+Math.random()*4) + 'px';
+        e.style.height = e.style.width;
+        if (Math.random()>0.5) e.style.background = '#e17055';
+        c.appendChild(e);
+    }
+})();
+console.log('onboarding script loaded OK');
+document.getElementById('btn-start-game').addEventListener('click', function(){ console.log('btn click!'); completeOnboarding(); });
+</script>
+</div>
+
+</body>
+</html>

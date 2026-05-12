@@ -1,0 +1,10 @@
+data/disrupt.db
+data/disrupt.db.backup-*
+data/reports/*.pdf
+venv/
+__pycache__/
+*.pyc
+.env
+download_log.txt
+download_scenes.sh
+logs/
