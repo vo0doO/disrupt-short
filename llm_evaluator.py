@@ -75,7 +75,7 @@ def _build_choice_type_stats(actions: list) -> str:
     return "; ".join(parts)
 
 
-async def generate_report_text(session_id: str, scores: dict, actions: list) -> dict:
+async def generate_report_text(session_id: str, scores: dict, actions: list, archetype: str) -> dict:
     """Generate a comprehensive 5-block report using LLM."""
     
     if not OPENROUTER_API_KEY:
@@ -116,6 +116,9 @@ async def generate_report_text(session_id: str, scores: dict, actions: list) -> 
 ПОЛНЫЙ ЛОГ ДЕЙСТВИЙ УЧАСТНИКА (хронологически):
 {actions_narrative}
 ═══════════════════════════════════════════
+
+АРХЕТИП РОЛИ УЖЕ ОПРЕДЕЛЁН ФОРМУЛОЙ: «{archetype}».
+Пиши summary, key_insight и все блоки в логике этой роли. В поле archetype_role верни ровно эту же строку — не выбирай и не меняй.
 
 Сгенерируй ПОДРОБНЫЙ аналитический отчёт в формате JSON со следующими 5 блоками:
 

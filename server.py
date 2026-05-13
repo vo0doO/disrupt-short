@@ -71,7 +71,7 @@ async def _generate_report_for_session(session_id: str):
                             "choice_type": a.choice_type, "time_since_event_sec": a.time_since_event_sec}
                            for a in actions_result.scalars().all()]
             all_actions = enrich_actions_with_text(all_actions, SCENARIOS)
-            llm_data = await generate_report_text(session_id, scores, all_actions)
+            llm_data = await generate_report_text(session_id, scores, all_actions, archetype)
             report = Report(
                 session_id=session_id,
                 archetype_role=llm_data.get("archetype", archetype),
