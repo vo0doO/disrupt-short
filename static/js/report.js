@@ -43,7 +43,7 @@ async function loadReport(sessionId) {
         data = await api('/api/report/' + sessionId);
     } catch (e) {
         try {
-            data = await api('/api/report/' + sessionId + '/generate', {method: 'POST'});
+            data = await api('/api/report/' + sessionId + '/generate', { method: 'POST' });
         } catch (e2) {
             container.innerHTML = '<div class="report-error">Ошибка генерации отчёта. Попробуйте позже.</div>';
             return;
@@ -66,7 +66,7 @@ async function loadReport(sessionId) {
         <section class="report-section">
             <div class="report-header-card">
                 <div class="report-meta">
-                    <span class="report-date">${data.date ? new Date(data.date).toLocaleDateString('ru-RU', {year:'numeric',month:'long',day:'numeric'}) : ''}</span>
+                    <span class="report-date">${data.date ? new Date(data.date).toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' }) : ''}</span>
                     <span class="report-badge">DISRUPT SIMULATION</span>
                 </div>
                 <div class="archetype-badge">${profile.archetype_role || data.archetype || '—'}</div>
@@ -288,14 +288,17 @@ function drawRadarChart(scores) {
 // New game reset
 async function resetAndNewGame() {
     if (!confirm('Начать новую игру? Текущий прогресс будет потерян.')) return;
-    localStorage.removeItem('disrupt_short_onboarding_done');
+    if (currentUser && currentUser.username) {
+        localStorage.removeItem(onboardingKey(currentUser.username));
+    }
     try {
-        await api('/api/game/reset', {method: 'POST'});
-    } catch(e) { /* ignore if no reset endpoint */ }
-    try {
-        await api('/api/game/start', {method: 'POST'});
-    } catch(e) {}
-    showPage('game');
-    if (typeof startGame === 'function') startGame();
+        await api('/api/game/reset', { method: 'POST' });
+    } catch (e) { /* ignore if no reset endpoint */ }
+    if (typeof showOnboarding === 'function') {
+        showOnboarding();
+    } else {
+        showPage('game');
+        if (typeof startGame === 'function') startGame();
+    }
 }
 window.resetAndNewGame = resetAndNewGame;

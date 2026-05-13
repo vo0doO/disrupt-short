@@ -8,3 +8,4 @@ __pycache__/
 download_log.txt
 download_scenes.sh
 logs/
+.vscode/

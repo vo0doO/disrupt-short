@@ -11,21 +11,21 @@ let pendingCallback = null;
 
 // Character data
 const CHARACTERS = {
-    engineer:   { name: 'Инженер Кира', initials: '⚙️', color: 'engineer', portrait: '/game-short/static/img/characters/kira.png' },
-    scout:      { name: 'Разведчик Марк', initials: '🧭', color: 'scout', portrait: '/game-short/static/img/characters/mark.png' },
-    elder:      { name: 'Старейшина Лев', initials: '👴', color: 'elder', portrait: '/game-short/static/img/characters/lev.png' },
-    medic:      { name: 'Медик Аня', initials: '🩺', color: 'medic', portrait: '/game-short/static/img/characters/anya.png' },
-    trader:     { name: 'Торговец Рустам', initials: '📦', color: 'trader', portrait: '/game-short/static/img/characters/rustam.png' },
-    narrator:   { name: 'Рассказчик', initials: '✦', color: 'narrator', portrait: '/game-short/static/img/characters/narrator.jpg' },
-    guard:      { name: 'Стражник', initials: '🛡️', color: 'guard', portrait: null },
-    commander:  { name: 'Командир', initials: '⚔️', color: 'commander', portrait: null },
-    scientist:  { name: 'Учёный', initials: '🔬', color: 'scientist', portrait: null },
-    farmer:     { name: 'Фермер', initials: '🌾', color: 'farmer', portrait: null },
-    activist:   { name: 'Активист', initials: '✊', color: 'activist', portrait: null },
-    mentor:     { name: 'Ментор', initials: '🎓', color: 'mentor', portrait: null },
-    npc_technician:     { name: 'Техник Григорий', initials: '🔧', color: 'scientist', portrait: '/game-short/static/img/characters/grigoriy.png' },
-    npc_rebel:          { name: 'Виктор', initials: '🔥', color: 'activist', portrait: '/game-short/static/img/characters/viktor.jpg' },
-    npc_commander:      { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.jpg' },
+    engineer: { name: 'Инженер Кира', initials: '⚙️', color: 'engineer', portrait: '/game-short/static/img/characters/kira.png' },
+    scout: { name: 'Разведчик Марк', initials: '🧭', color: 'scout', portrait: '/game-short/static/img/characters/mark.png' },
+    elder: { name: 'Старейшина Лев', initials: '👴', color: 'elder', portrait: '/game-short/static/img/characters/lev.png' },
+    medic: { name: 'Медик Аня', initials: '🩺', color: 'medic', portrait: '/game-short/static/img/characters/anya.png' },
+    trader: { name: 'Торговец Рустам', initials: '📦', color: 'trader', portrait: '/game-short/static/img/characters/rustam.png' },
+    narrator: { name: 'Рассказчик', initials: '✦', color: 'narrator', portrait: '/game-short/static/img/characters/narrator.jpg' },
+    guard: { name: 'Стражник', initials: '🛡️', color: 'guard', portrait: null },
+    commander: { name: 'Командир', initials: '⚔️', color: 'commander', portrait: null },
+    scientist: { name: 'Учёный', initials: '🔬', color: 'scientist', portrait: null },
+    farmer: { name: 'Фермер', initials: '🌾', color: 'farmer', portrait: null },
+    activist: { name: 'Активист', initials: '✊', color: 'activist', portrait: null },
+    mentor: { name: 'Ментор', initials: '🎓', color: 'mentor', portrait: null },
+    npc_technician: { name: 'Техник Григорий', initials: '🔧', color: 'scientist', portrait: '/game-short/static/img/characters/grigoriy.png' },
+    npc_rebel: { name: 'Виктор', initials: '🔥', color: 'activist', portrait: '/game-short/static/img/characters/viktor.jpg' },
+    npc_commander: { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.png' },
     npc_fortress_guard: { name: 'Стражник крепости', initials: '🛡️', color: 'guard', portrait: '/game-short/static/img/characters/fortress_guard.jpg' },
     npc_caravan_leader: { name: 'Фарида', initials: '🧣', color: 'trader', portrait: '/game-short/static/img/characters/farida.jpg' }
 };
@@ -36,22 +36,38 @@ function getChar(id) {
 
 // --- Start Game ---
 async function startGame() {
+    const bg = document.getElementById('scene-bg');
+    const chars = document.getElementById('scene-characters');
+    const dp = document.getElementById('dialogue-panel');
+    const ch = document.getElementById('game-choices');
+    if (bg) bg.style.opacity = '0';
+    if (chars) chars.style.opacity = '0';
+    if (dp) dp.style.opacity = '0';
+    if (ch) ch.style.opacity = '0';
+
     showPage('game');
     try {
         const data = await api('/api/game/start', { method: 'POST' });
         gameSession = data.session_id;
         currentChapter = data.chapter || 1;
+        _maxProgress = 0;
         updateHUD(data.game_state);
         updateChapterBadge(data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
         initProgressDots();
-        
+        updateProgress(currentChapter, 0, 5);
+
         if (!data.resumed) {
             await showChapterTransition(currentChapter, data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
         }
-        
+
         renderScene(data.scene);
     } catch (e) {
         console.error('Game start error:', e);
+    } finally {
+        if (bg) bg.style.opacity = '1';
+        if (chars) chars.style.opacity = '1';
+        if (dp) dp.style.opacity = '1';
+        if (ch) ch.style.opacity = '1';
     }
 }
 
@@ -119,15 +135,17 @@ function initProgressDots() {
     }
 }
 
+let _maxProgress = 0;
 function updateProgress(chapter, sceneIndex, totalScenes) {
     const dots = document.querySelectorAll('.ch-dot');
     dots.forEach((d, i) => {
         d.className = 'ch-dot' + (i + 1 < chapter ? ' done' : i + 1 === chapter ? ' current' : '');
     });
-    // Overall progress
     const chapterProgress = ((chapter - 1) / 5);
     const sceneProgress = totalScenes > 0 ? (sceneIndex / totalScenes) / 5 : 0;
     const pct = Math.min(100, (chapterProgress + sceneProgress) * 100);
+    if (pct < _maxProgress) return;
+    _maxProgress = pct;
     const fill = document.getElementById('progress-fill');
     if (fill) fill.style.width = pct + '%';
 }
@@ -148,7 +166,7 @@ function showChapterTransition(chapterNum, title) {
         setTimeout(() => {
             el.classList.remove('show');
             setTimeout(() => { el.classList.add('hidden'); resolve(); }, 500);
-        }, 2500);
+        }, 1700);
     });
 }
 
@@ -244,28 +262,35 @@ function showDialogue(dlg) {
 
 function showContinueHint(callback) {
     const el = document.getElementById('dialogue-continue');
-    if (!el) return;
+    const panel = document.getElementById('dialogue-panel');
+    if (!el || !panel) return;
     el.classList.remove('hidden');
     pendingCallback = callback;
-    el.onclick = () => {
+
+    const advance = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        el.removeEventListener('click', advance);
+        panel.removeEventListener('click', advance);
         el.classList.add('hidden');
-        el.onclick = null;
-        if (pendingCallback) { pendingCallback(); pendingCallback = null; }
+        if (pendingCallback) {
+            const cb = pendingCallback;
+            pendingCallback = null;
+            cb();
+        }
     };
-    // Also allow clicking dialogue panel
-    const panel = document.getElementById('dialogue-panel');
-    const handler = () => {
-        panel.removeEventListener('click', handler);
-        el.classList.add('hidden');
-        el.onclick = null;
-        if (pendingCallback) { pendingCallback(); pendingCallback = null; }
-    };
-    panel.addEventListener('click', handler);
+    el.addEventListener('click', advance);
+    panel.addEventListener('click', advance);
 }
+
+let _lastSkipHandler = null;
 
 // --- Typewriter Effect ---
 function typeWriter(el, text, cb) {
     if (typeInterval) { clearInterval(typeInterval); typeInterval = null; }
+    if (_lastSkipHandler && el) {
+        el.removeEventListener('click', _lastSkipHandler);
+        _lastSkipHandler = null;
+    }
     if (!el || !text) { if (cb) cb(); return; }
 
     el.innerHTML = '<span class="cursor"></span>';
@@ -301,9 +326,11 @@ function typeWriter(el, text, cb) {
             isTyping = false;
             el.textContent = text;
             el.removeEventListener('click', skipHandler);
+            if (_lastSkipHandler === skipHandler) _lastSkipHandler = null;
             if (cb) cb();
         }
     };
+    _lastSkipHandler = skipHandler;
     el.addEventListener('click', skipHandler);
 }
 
@@ -407,16 +434,18 @@ function showConsequence(text) {
 function showConsequenceWithNext(data, newChapter, isNewChapter) {
     const el = document.getElementById('game-consequence');
     if (!el) return proceedToNextScene(data, newChapter, isNewChapter);
-    
+
     // Remove old next button if exists
     const oldBtn = el.querySelector('.consequence-next-btn');
     if (oldBtn) oldBtn.remove();
-    
+
     // Add "Next" button
     const btn = document.createElement('button');
     btn.className = 'consequence-next-btn';
     btn.textContent = 'Далее ▶';
     btn.onclick = () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
         hideConsequence();
         proceedToNextScene(data, newChapter, isNewChapter);
     };
@@ -449,11 +478,13 @@ function showNextButton() {
     btn.className = 'choice-btn choice-enter next-chapter-btn';
     btn.innerHTML = '<span style="font-size:1.2em">▶</span> Продолжить';
     btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
         btn.classList.add('disabled');
         btn.textContent = '...';
         try {
             const data = await api('/api/game/next', { method: 'POST' });
-            
+
             if (data.type === 'game_complete') {
                 updateProgress(6, 0, 1);
                 showPage('report');

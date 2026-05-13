@@ -4,6 +4,12 @@ const API = '/game-short';
 let token = localStorage.getItem('disrupt_short_token');
 let currentUser = null;
 
+function onboardingKey(username) {
+    return 'disrupt_short_onboarding_done:' + username;
+}
+
+localStorage.removeItem('disrupt_short_onboarding_done');
+
 // --- API Helper ---
 async function api(path, opts = {}) {
     const headers = { 'Content-Type': 'application/json' };
@@ -112,7 +118,7 @@ async function afterAuth() {
                 showPage('report');
                 if (typeof loadReport === 'function') loadReport(last.id);
             } else {
-                if (!localStorage.getItem('disrupt_short_onboarding_done')) {
+                if (!localStorage.getItem(onboardingKey(currentUser.username))) {
                     showOnboarding();
                 } else {
                     showPage('game');
@@ -177,7 +183,9 @@ function showOnboarding() {
 
 window.addEventListener('message', function(e) {
     if (e.data === 'onboarding_complete') {
-        localStorage.setItem('disrupt_short_onboarding_done', '1');
+        if (currentUser && currentUser.username) {
+            localStorage.setItem(onboardingKey(currentUser.username), '1');
+        }
         const overlay = document.getElementById('onboarding-overlay');
         if (overlay) overlay.style.display = 'none';
         showPage('game');
