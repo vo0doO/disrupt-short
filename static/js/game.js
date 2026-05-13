@@ -25,7 +25,7 @@ const CHARACTERS = {
     mentor:     { name: 'Ментор', initials: '🎓', color: 'mentor', portrait: null },
     npc_technician:     { name: 'Техник Григорий', initials: '🔧', color: 'scientist', portrait: '/game-short/static/img/characters/grigoriy.png' },
     npc_rebel:          { name: 'Виктор', initials: '🔥', color: 'activist', portrait: '/game-short/static/img/characters/viktor.jpg' },
-    npc_commander:      { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.jpg' },
+    npc_commander:      { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.png' },
     npc_fortress_guard: { name: 'Стражник крепости', initials: '🛡️', color: 'guard', portrait: '/game-short/static/img/characters/fortress_guard.jpg' },
     npc_caravan_leader: { name: 'Фарида', initials: '🧣', color: 'trader', portrait: '/game-short/static/img/characters/farida.jpg' }
 };
