@@ -281,9 +281,15 @@ function showContinueHint(callback) {
     panel.addEventListener('click', advance);
 }
 
+let _lastSkipHandler = null;
+
 // --- Typewriter Effect ---
 function typeWriter(el, text, cb) {
     if (typeInterval) { clearInterval(typeInterval); typeInterval = null; }
+    if (_lastSkipHandler && el) {
+        el.removeEventListener('click', _lastSkipHandler);
+        _lastSkipHandler = null;
+    }
     if (!el || !text) { if (cb) cb(); return; }
 
     el.innerHTML = '<span class="cursor"></span>';
@@ -319,9 +325,11 @@ function typeWriter(el, text, cb) {
             isTyping = false;
             el.textContent = text;
             el.removeEventListener('click', skipHandler);
+            if (_lastSkipHandler === skipHandler) _lastSkipHandler = null;
             if (cb) cb();
         }
     };
+    _lastSkipHandler = skipHandler;
     el.addEventListener('click', skipHandler);
 }
 
