@@ -546,7 +546,7 @@
     <div class="silhouette"></div>
     <h1>Нет правильных ответов</h1>
     <p class="subtitle" style="margin-bottom:40px">Есть только <span class="accent">ваши решения</span>.<br>И то, кем вы станете, принимая их.</p>
-    <button class="btn-start" id="btn-start-game" onclick="completeOnboarding()">НАЧАТЬ</button>
+    <button class="btn-start" id="btn-start-game">НАЧАТЬ</button>
 </div>
 <script>
 // Onboarding v5 — bulletproof
@@ -579,7 +579,11 @@ window.startOnboarding = function() {
 window.completeOnboarding = function() {
     console.log('completeOnboarding called');
     if (obTimer) { clearInterval(obTimer); obTimer = null; }
-    try { localStorage.setItem('disrupt_short_onboarding_done', '1'); } catch(e) {}
+    try {
+        if (typeof currentUser !== 'undefined' && currentUser && currentUser.username && typeof onboardingKey === 'function') {
+            localStorage.setItem(onboardingKey(currentUser.username), '1');
+        }
+    } catch(e) {}
     var ov = document.getElementById('onboarding-overlay');
     if (ov) ov.style.display = 'none';
     if (typeof startGame === 'function') { startGame(); }
