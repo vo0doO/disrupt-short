@@ -36,10 +36,12 @@ function getChar(id) {
 
 // --- Start Game ---
 async function startGame() {
-    const sc = document.getElementById('scene-container');
+    const bg = document.getElementById('scene-bg');
+    const chars = document.getElementById('scene-characters');
     const dp = document.getElementById('dialogue-panel');
     const ch = document.getElementById('game-choices');
-    if (sc) sc.style.opacity = '0';
+    if (bg) bg.style.opacity = '0';
+    if (chars) chars.style.opacity = '0';
     if (dp) dp.style.opacity = '0';
     if (ch) ch.style.opacity = '0';
 
@@ -61,7 +63,8 @@ async function startGame() {
     } catch (e) {
         console.error('Game start error:', e);
     } finally {
-        if (sc) sc.style.opacity = '1';
+        if (bg) bg.style.opacity = '1';
+        if (chars) chars.style.opacity = '1';
         if (dp) dp.style.opacity = '1';
         if (ch) ch.style.opacity = '1';
     }
@@ -161,8 +164,8 @@ function showChapterTransition(chapterNum, title) {
 
         setTimeout(() => {
             el.classList.remove('show');
-            setTimeout(() => { el.classList.add('hidden'); resolve(); }, 500);
-        }, 2500);
+            setTimeout(() => { el.classList.add('hidden'); resolve(); }, 300);
+        }, 1700);
     });
 }
 
