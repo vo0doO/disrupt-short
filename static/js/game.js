@@ -36,22 +36,34 @@ function getChar(id) {
 
 // --- Start Game ---
 async function startGame() {
+    const sc = document.getElementById('scene-container');
+    const dp = document.getElementById('dialogue-panel');
+    const ch = document.getElementById('game-choices');
+    if (sc) sc.style.opacity = '0';
+    if (dp) dp.style.opacity = '0';
+    if (ch) ch.style.opacity = '0';
+
     showPage('game');
     try {
         const data = await api('/api/game/start', { method: 'POST' });
         gameSession = data.session_id;
         currentChapter = data.chapter || 1;
+        if (!data.resumed) _maxProgress = 0;
         updateHUD(data.game_state);
         updateChapterBadge(data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
         initProgressDots();
-        
+
         if (!data.resumed) {
             await showChapterTransition(currentChapter, data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
         }
-        
+
         renderScene(data.scene);
     } catch (e) {
         console.error('Game start error:', e);
+    } finally {
+        if (sc) sc.style.opacity = '1';
+        if (dp) dp.style.opacity = '1';
+        if (ch) ch.style.opacity = '1';
     }
 }
 
@@ -119,15 +131,17 @@ function initProgressDots() {
     }
 }
 
+let _maxProgress = 0;
 function updateProgress(chapter, sceneIndex, totalScenes) {
     const dots = document.querySelectorAll('.ch-dot');
     dots.forEach((d, i) => {
         d.className = 'ch-dot' + (i + 1 < chapter ? ' done' : i + 1 === chapter ? ' current' : '');
     });
-    // Overall progress
     const chapterProgress = ((chapter - 1) / 5);
     const sceneProgress = totalScenes > 0 ? (sceneIndex / totalScenes) / 5 : 0;
     const pct = Math.min(100, (chapterProgress + sceneProgress) * 100);
+    if (pct < _maxProgress) return;
+    _maxProgress = pct;
     const fill = document.getElementById('progress-fill');
     if (fill) fill.style.width = pct + '%';
 }
@@ -244,23 +258,24 @@ function showDialogue(dlg) {
 
 function showContinueHint(callback) {
     const el = document.getElementById('dialogue-continue');
-    if (!el) return;
+    const panel = document.getElementById('dialogue-panel');
+    if (!el || !panel) return;
     el.classList.remove('hidden');
     pendingCallback = callback;
-    el.onclick = () => {
+
+    const advance = (e) => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        el.removeEventListener('click', advance);
+        panel.removeEventListener('click', advance);
         el.classList.add('hidden');
-        el.onclick = null;
-        if (pendingCallback) { pendingCallback(); pendingCallback = null; }
+        if (pendingCallback) {
+            const cb = pendingCallback;
+            pendingCallback = null;
+            cb();
+        }
     };
-    // Also allow clicking dialogue panel
-    const panel = document.getElementById('dialogue-panel');
-    const handler = () => {
-        panel.removeEventListener('click', handler);
-        el.classList.add('hidden');
-        el.onclick = null;
-        if (pendingCallback) { pendingCallback(); pendingCallback = null; }
-    };
-    panel.addEventListener('click', handler);
+    el.addEventListener('click', advance);
+    panel.addEventListener('click', advance);
 }
 
 // --- Typewriter Effect ---
@@ -417,6 +432,8 @@ function showConsequenceWithNext(data, newChapter, isNewChapter) {
     btn.className = 'consequence-next-btn';
     btn.textContent = 'Далее ▶';
     btn.onclick = () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
         hideConsequence();
         proceedToNextScene(data, newChapter, isNewChapter);
     };
@@ -449,6 +466,8 @@ function showNextButton() {
     btn.className = 'choice-btn choice-enter next-chapter-btn';
     btn.innerHTML = '<span style="font-size:1.2em">▶</span> Продолжить';
     btn.addEventListener('click', async () => {
+        if (btn.disabled) return;
+        btn.disabled = true;
         btn.classList.add('disabled');
         btn.textContent = '...';
         try {
