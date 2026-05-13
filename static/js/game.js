@@ -164,7 +164,7 @@ function showChapterTransition(chapterNum, title) {
 
         setTimeout(() => {
             el.classList.remove('show');
-            setTimeout(() => { el.classList.add('hidden'); resolve(); }, 300);
+            setTimeout(() => { el.classList.add('hidden'); resolve(); }, 500);
         }, 1700);
     });
 }
