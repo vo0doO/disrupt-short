@@ -15,6 +15,7 @@
       "id": "ch1_s1_arrival",
       "background": "settlement_overview",
       "characters": ["elder"],
+      "events_before": {},
       "dialogues": [
         {
           "speaker": "narrator",
@@ -35,7 +36,7 @@
                 "transformational_leadership": 0,
                 "exec_power": 1,
                 "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
+                "ecosystem_intelligence": -1,
                 "self_renewal": 0
               },
               "weight": 1.0,
@@ -45,25 +46,25 @@
             {
               "id": "ch1_s1_c2",
               "text": "Спасибо, Лев. Прежде чем смотреть отчёты — я хочу своими глазами увидеть, как живут люди. Проведите меня по поселению.",
-              "type": "disruptive",
+              "type": "adaptive",
               "scores": {
-                "cognitive_disruption": 1,
+                "cognitive_disruption": 0,
                 "tech_vision": 0,
-                "discovery": 2,
+                "discovery": 1,
                 "transformational_leadership": 0,
                 "exec_power": 0,
                 "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
+                "ecosystem_intelligence": 1,
                 "self_renewal": 0
               },
-              "weight": 2.0,
+              "weight": 1.2,
               "next_scene": "ch1_s2_briefing",
               "consequence_text": "Вы обходите поселение лично. Замечаете вещи, которых нет ни в одном отчёте: трещины в стенах модуля B, запах горелой изоляции у энергоузла, детей, играющих у неогороженного водосборника."
             },
             {
               "id": "ch1_s1_c3",
               "text": "Лев, соберите совещание — мне нужно услышать каждого ответственного. Без полной картины принимать решения рано.",
-              "type": "bureaucratic",
+              "type": "disruptive",
               "scores": {
                 "cognitive_disruption": 0,
                 "tech_vision": 0,
@@ -74,7 +75,7 @@
                 "ecosystem_intelligence": 0,
                 "self_renewal": 0
               },
-              "weight": 1.5,
+              "weight": 1.2,
               "next_scene": "ch1_s2_briefing",
               "consequence_text": "Совещание занимает полдня. Каждый рассказывает свою версию. Вы получаете много слов, но мало ясности. День потерян."
             }
@@ -86,6 +87,9 @@
       "id": "ch1_s2_briefing",
       "background": "command_room",
       "characters": ["engineer", "scout", "elder"],
+      "events_before": {
+        "day_change": -7
+      },
       "dialogues": [
         {
           "speaker": "narrator",
@@ -93,13 +97,11 @@
         },
         {
           "speaker": "engineer",
-          "text": "Энергоузел теряет 15% мощности каждую неделю. Я латаю его, но запчастей хватит ещё на месяц, максимум полтора. После этого — веерные отключения. Мне нужны люди и материалы на ремонт. Срочно.",
-          "choices": null
+          "text": "Энергоузел теряет 15% мощности каждую неделю. Я латаю его, но запчастей хватит ещё на месяц, максимум полтора. После этого — веерные отключения. Мне нужны люди и материалы на ремонт. Срочно."
         },
         {
           "speaker": "scout",
-          "text": "Подождите. Я был на юге — там руины старой лаборатории. Местные говорят, что там какой-то генератор другого типа. Но территория нестабильная, и данные противоречивые. Может, это миф.",
-          "choices": null
+          "text": "Подождите. Я был на юге — там руины старой лаборатории. Местные говорят, что там какой-то генератор другого типа. Но территория нестабильная, и данные противоречивые. Может, это миф."
         },
         {
           "speaker": "elder",
@@ -117,10 +119,10 @@
                 "exec_power": 1,
                 "adaptive_resilience": 0,
                 "ecosystem_intelligence": 0,
-                "self_renewal": -1
+                "self_renewal": 0
               },
-              "weight": 2.0,
-              "next_scene": "ch1_s3_energy_crisis",
+              "weight": 1.0,
+              "next_scene": "",
               "consequence_text": "Ресурсы направлены на ремонт. Узел стабилизирован, но фундаментальная проблема не решена."
             },
             {
@@ -128,17 +130,17 @@
               "text": "Марк, расскажи подробнее про лабораторию. Какой тип генератора? Кто именно видел? Я хочу факты, а не слухи.",
               "type": "adaptive",
               "scores": {
-                "cognitive_disruption": 1,
+                "cognitive_disruption": 0,
                 "tech_vision": 1,
-                "discovery": 2,
+                "discovery": 0,
                 "transformational_leadership": 0,
                 "exec_power": 0,
-                "adaptive_resilience": 1,
+                "adaptive_resilience": 0,
                 "ecosystem_intelligence": 0,
                 "self_renewal": 0
               },
-              "weight": 2.0,
-              "next_scene": "ch1_s3_energy_crisis",
+              "weight": 1.2,
+              "next_scene": "",
               "consequence_text": "Марк делится деталями. Информация неполная, но один из его источников — бывший техник лаборатории. Это не просто слух."
             },
             {
@@ -146,445 +148,20 @@
               "text": "И ремонт, и разведка — это тактика. А какой у нас стратегический план на 90 дней? Почему мы вообще зависим от одного узла?",
               "type": "disruptive",
               "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 1,
-                "discovery": 1,
-                "transformational_leadership": 1,
-                "exec_power": 0,
+                "cognitive_disruption": 1,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": -1,
                 "adaptive_resilience": 0,
                 "ecosystem_intelligence": 0,
-                "self_renewal": 1
+                "self_renewal": 0
               },
-              "weight": 3.0,
-              "next_scene": "ch1_s3_energy_crisis",
+              "weight": 1.2,
+              "next_scene": "",
               "consequence_text": "Зависает тишина. Лев хмурится. Кира задумывается. Марк кивает. Вы ставите вопрос, который никто не решался задать."
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s3_energy_crisis",
-      "background": "energy_node",
-      "characters": ["engineer"],
-      "events_before": {
-        "energy": -10,
-        "day_change": -3,
-        "notification": "Энергоузел дал сбой ночью. Модули C и D без электричества уже 6 часов."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Три дня спустя. Ночью энергоузел дал серьёзный сбой. Два жилых модуля обесточены. Жители нервничают. Кира стоит у пульта, перепачканная маслом."
-        },
-        {
-          "speaker": "engineer",
-          "text": "Сгорел распределительный контур. Я могу починить за сутки, но для этого придётся отключить мастерскую — она на том же контуре. Без мастерской мы не сможем делать запчасти. Замкнутый круг. Или... можно попробовать обойти контур напрямую. Это быстрее, но если я ошибусь — потеряем весь узел.",
-          "choices": [
-            {
-              "id": "ch1_s3_c1",
-              "text": "Чини штатно. Отключаем мастерскую на сутки. Безопасность важнее скорости.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": -1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s4_scouts_report",
-              "consequence_text": "Ремонт занимает 28 часов. Мастерская простаивает. Потеряна партия запчастей для водосборника."
-            },
-            {
-              "id": "ch1_s3_c2",
-              "text": "Кира, ты лучший инженер, которого я знаю. Обходи контур. Я беру ответственность на себя.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 2,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s4_scouts_report",
-              "consequence_text": "Кира справляется за 4 часа. Рискованный манёвр, но мастерская не останавливается. Кира начинает вам доверять."
-            },
-            {
-              "id": "ch1_s3_c3",
-              "text": "Подожди. Прежде чем чинить — объясни мне, почему контур вообще сгорел. Это случайность или системная проблема?",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 1,
-                "discovery": 1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s4_scouts_report",
-              "consequence_text": "Кира вздыхает: «Перегрузка. Узел рассчитан на 20 модулей, а у нас 30. Он работает на износ с первого дня». Вы начинаете видеть корень проблемы."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s4_scouts_report",
-      "background": "settlement_gate",
-      "characters": ["scout", "elder"],
-      "events_before": {
-        "day_change": -5,
-        "notification": "Разведчик Марк вернулся с юга с новостями."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Марк вернулся из разведки. Он выглядит взволнованным и одновременно озадаченным. Лев уже ждёт у ворот, скрестив руки."
-        },
-        {
-          "speaker": "scout",
-          "text": "На юге действительно есть руины лаборатории. Я нашёл бывшего техника — он подтвердил: там работали над термальным генератором. Он использует подземное тепло. Не требует топлива. Но есть проблема: технология экспериментальная. Техник говорит, что два прототипа из трёх взорвались. И... территория рядом с зоной, которую контролирует крепость «Стена».",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Вот видите? Два из трёх взорвались. Территория чужая. Мы потратим людей, время и ресурсы — и получим руины. Архитектор, у нас есть рабочий узел. Давайте сосредоточимся на нём.",
-          "choices": [
-            {
-              "id": "ch1_s4_c1",
-              "text": "Лев прав. Риск слишком высок. Марк, сосредоточься на поиске запчастей для текущего узла — это приоритет.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": -2,
-                "tech_vision": -2,
-                "discovery": -1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": -1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -1
-              },
-              "weight": 2.5,
-              "next_scene": "ch1_s5_resource_conflict",
-              "consequence_text": "Вы списываете информацию о лаборатории. Лев доволен. Марк молча отходит — вы чувствуете, что он разочарован."
-            },
-            {
-              "id": "ch1_s4_c2",
-              "text": "Два из трёх — это плохо. Но один из трёх — работал. Марк, можешь организовать встречу с этим техником? Я хочу понять, почему те два взорвались.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s5_resource_conflict",
-              "consequence_text": "Марк оживляется: «Техник живёт в двух днях пути. Если выйду завтра — через четыре дня приведу его». Лев качает головой."
-            },
-            {
-              "id": "ch1_s4_c3",
-              "text": "Интересно. Но пока мне нужно больше данных. Марк, составь подробный отчёт — маршрут, ресурсы на дорогу, оценку рисков. Обсудим через неделю.",
-              "type": "bureaucratic",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": -1,
-                "transformational_leadership": -1,
-                "exec_power": -2,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s5_resource_conflict",
-              "consequence_text": "Марк уходит писать отчёт. Неделя проходит — ничего не меняется. Ещё 7 дней потеряно."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s5_resource_conflict",
-      "background": "workshop",
-      "characters": ["engineer", "medic", "elder"],
-      "events_before": {
-        "energy": -5,
-        "water": -8,
-        "people_morale": -10,
-        "day_change": -3,
-        "notification": "В поселении конфликт: Медик Аня требует ресурсы на лазарет, Кира — на ремонт. На всё не хватает."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Конфликт обострился. Медик Аня и Инженер Кира стоят друг напротив друга в мастерской. Обе правы. Обеих нельзя игнорировать."
-        },
-        {
-          "speaker": "medic",
-          "text": "У меня трое с респираторной инфекцией из-за сырости в модуле D. Скоро будет десять. Мне нужны фильтры для вентиляции, и нужны вчера. Если начнётся эпидемия — ни ваш узел, ни ваша мастерская не помогут.",
-          "choices": null
-        },
-        {
-          "speaker": "engineer",
-          "text": "А без энергии фильтры не запустишь. Дай мне два дня — я верну питание на модуль D, и Аня получит свою вентиляцию. Но для этого мне нужны те же самые материалы, которые она просит для лазарета.",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Архитектор, людям плохо. Это не абстрактная проблема — это больные дети. Решайте.",
-          "choices": [
-            {
-              "id": "ch1_s5_c1",
-              "text": "Аня, здоровье людей — первый приоритет. Забирай материалы на фильтры. Кира, ремонт подождёт два дня — найди обходное решение.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s6_night_anomaly",
-              "consequence_text": "Фильтры установлены. Больные идут на поправку. Но энергоузел деградирует ещё на 10%. Кира в стрессе."
-            },
-            {
-              "id": "ch1_s5_c2",
-              "text": "Стоп. Мы решаем не ту задачу. Проблема не в материалах — проблема в том, что модуль D сырой. Кира, можно переселить людей из D в мастерскую временно? А материалы пустить на узел?",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 1,
-                "exec_power": 2,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s6_night_anomaly",
-              "consequence_text": "Нестандартное решение. Люди из модуля D переезжают в мастерскую — тесно, но сухо и тепло. Материалы идут на узел. Лев ворчит, но Аня и Кира переглядываются с уважением."
-            },
-            {
-              "id": "ch1_s5_c3",
-              "text": "Нам нужно разделить имеющиеся материалы поровну. 50% на фильтры, 50% на ремонт. Компромисс — лучшее решение.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.0,
-              "next_scene": "ch1_s6_night_anomaly",
-              "consequence_text": "Материалов не хватает ни на одну задачу полностью. Фильтры установлены частично. Ремонт тоже не завершён. Оба направления буксуют."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s6_night_anomaly",
-      "background": "settlement_night",
-      "characters": ["engineer", "scout"],
-      "events_before": {
-        "day_change": -2,
-        "notification": "Ночь. Странный сигнал на старом радиоприёмнике."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Поздняя ночь. Вас будит Кира. Она обнаружила аномалию: старый радиоприёмник в мастерской поймал повторяющийся сигнал. Кодированное сообщение. Марк тоже пришёл — он не спал."
-        },
-        {
-          "speaker": "engineer",
-          "text": "Сигнал идёт с северо-запада. Регулярный, каждые 47 секунд. Это не помехи — это передатчик. Кто-то его специально включил. Или он включился автоматически.",
-          "choices": null
-        },
-        {
-          "speaker": "scout",
-          "text": "На северо-западе — «мёртвая зона». Туда никто не ходит с прошлого года, когда Влад не вернулся из разведки. Но этот сигнал... Это может быть что-то важное. Или ловушка.",
-          "choices": [
-            {
-              "id": "ch1_s6_c1",
-              "text": "Странный сигнал из опасной зоны посреди ночи? Это явно не приоритет. Запишите частоту — разберёмся, когда решим основные проблемы.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": -1,
-                "tech_vision": -2,
-                "discovery": -2,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": -1,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s7_morale_crisis",
-              "consequence_text": "Сигнал проигнорирован. Через неделю он прекратится. Вы так и не узнаете, что это было — возможно, упущенный шанс."
-            },
-            {
-              "id": "ch1_s6_c2",
-              "text": "Марк, что тебе нужно для быстрой разведки? Один день, минимальная группа. Разведай источник сигнала и вернись.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 2,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s7_morale_crisis",
-              "consequence_text": "Марк берёт двух человек и уходит на рассвете. Через день возвращается: на северо-западе — заброшенная ретрансляционная станция. Она работает автоматически и может быть связующим звеном с другими поселениями."
-            },
-            {
-              "id": "ch1_s6_c3",
-              "text": "Кира, можно расшифровать сигнал отсюда, не выходя? Попробуй проанализировать паттерн — может, это стандартный протокол.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 1,
-                "discovery": 1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s7_morale_crisis",
-              "consequence_text": "Кира анализирует паттерн. Это маяк — автоматический сигнал старой сети связи. Если его активировать полностью, можно наладить контакт с другими поселениями."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s7_morale_crisis",
-      "background": "settlement_square",
-      "characters": ["elder", "medic", "trader"],
-      "events_before": {
-        "people_morale": -15,
-        "day_change": -3,
-        "notification": "Общее собрание жителей. Люди требуют ответов."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "На площади собрались жители. Настроение тревожное. Торговец Рустам, который снабжает поселение через обмен с караванами, привёз неприятные новости. Старейшина Лев вывел вас к людям."
-        },
-        {
-          "speaker": "trader",
-          "text": "Архитектор, я торгую с тремя караванами. Два из них меняют маршрут — говорят, что наш район небезопасен перед сезоном бурь. Если мы потеряем торговые пути, через два месяца у нас кончатся медикаменты и ткань.",
-          "choices": null
-        },
-        {
-          "speaker": "medic",
-          "text": "Без медикаментов мне нечем лечить. Я уже работаю с минимальным запасом.",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Люди волнуются. Им нужно услышать план. Архитектор, скажите им что-нибудь.",
-          "choices": [
-            {
-              "id": "ch1_s7_c1",
-              "text": "Друзья, я понимаю вашу тревогу. Мы сосредоточимся на укреплении поселения: починим узел, пополним запасы. Пошагово, без риска. Мы выстоим.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": -1,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": -1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -1
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s8_chapter_end",
-              "consequence_text": "Люди немного успокоились. Но самые умные переглядываются — они понимают, что «починим и пополним» — это не план, а надежда."
-            },
-            {
-              "id": "ch1_s7_c2",
-              "text": "Я буду с вами честен. Старая модель — латать и надеяться — нас не спасёт. У нас 75 дней. За это время я намерен не просто подготовиться к буре, а изменить правила игры. Это будет непросто, но у нас есть шанс.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 1,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 1
-              },
-              "weight": 1.5,
-              "next_scene": "ch1_s8_chapter_end",
-              "consequence_text": "Половина людей вдохновлена. Другая половина напугана ещё больше. Лев хмурится. Но вы чувствуете — семя посеяно."
-            },
-            {
-              "id": "ch1_s7_c3",
-              "text": "Рустам, есть ли у караванщиков что-нибудь, чего нет у нас? Технологии, контакты, информация о других поселениях? Может, нам не запасать, а торговать по-другому.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch1_s8_chapter_end",
-              "consequence_text": "Рустам задумывается: «У одного каравана есть техник, который обслуживает их солнечные батареи. Они хотели обменять его услуги на место для ночлега. Мы отказали — не хотели чужих». Вы замечаете возможность, которую все пропустили."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch1_s8_chapter_end",
-      "background": "settlement_sunset",
-      "characters": [],
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 75. Прошло 15 дней с вашего прибытия. Энергоузел продолжает деградировать. Запасы сокращаются. Но вы начинаете видеть контуры настоящей проблемы: поселение построено на старой логике, которая больше не работает. Латать — значит откладывать неизбежное. Чтобы выжить в сезон бурь, нужно не чинить старую систему, а создать новую. Вопрос — готовы ли вы и ваши люди к этому переходу."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Конец Главы 1. Впереди — решение об энергетическом будущем поселения."
         }
       ]
     }

@@ -5,113 +5,22 @@
   "day_start": 15,
   "day_end": 0,
   "events_on_start": {
-    "energy": 60,
-    "water": 40,
-    "people_morale": 45,
-    "resources": 20
+    "day": 15
   },
   "scenes": [
-    {
-      "id": "ch5_s1_storm_begins",
-      "background": "settlement_storm",
-      "characters": ["engineer", "scout", "elder"],
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 14. Небо потемнело. Ветер усиливается. Первые порывы — 60 км/ч. По прогнозам — будет 120. Это только начало. Вы собрали ключевых людей на последнее совещание перед бурей."
-        },
-        {
-          "speaker": "engineer",
-          "text": "Термальный генератор работает на 70% мощности. Этого хватит на основные системы — отопление, освещение, лазарет. Но если ветер повредит кабельную разводку между модулями — мы потеряем связь с генератором. Я могу проложить резервный кабель, но это займёт весь день — а буря уже здесь.",
-          "choices": null
-        },
-        {
-          "speaker": "scout",
-          "text": "Есть ещё проблема. Ретрансляционная станция на северо-западе — помните? Она работает и обеспечивает связь с крепостью «Стена». Если буря её повалит — мы теряем контакт с союзником.",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Архитектор, люди напуганы. Некоторые хотят уйти в подвалы модулей и закрыться. Но подвалы не отапливаются — там будет невыносимо холодно.",
-          "choices": [
-            {
-              "id": "ch5_s1_c1",
-              "text": "Кира — резервный кабель. Это приоритет номер один. Без энергии ничего не работает. Марк — попробуй укрепить антенну на ретрансляторе, если успеешь. Лев — собери людей в модулях A и B, ближе к генератору.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 2,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch5_s2_cascade_failure",
-              "consequence_text": "Системный подход. Каждый получает задачу. Кира тянет резервный кабель под ветром. Марк мчится к ретранслятору. Лев организует эвакуацию из дальних модулей."
-            },
-            {
-              "id": "ch5_s1_c2",
-              "text": "Стоп. Не распыляемся. Что самое важное — что нельзя потерять ни при каком сценарии? Лазарет, генератор и связь с крепостью. Всё остальное — вторично. Бросаем все силы только на эти три точки.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 2,
-                "adaptive_resilience": 2,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s2_cascade_failure",
-              "consequence_text": "Жёсткая приоритизация. Дальние модули остаются без обслуживания. Люди из них переселяются в центральные. Тесно, но безопасно. Три критических точки — защищены."
-            },
-            {
-              "id": "ch5_s1_c3",
-              "text": "Все — в подвалы. Буря — это стихия, с ней не воюют. Запасаем воду, еду, одеяла. Генератор отключаем, чтобы не повредить. Переждём.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": -2,
-                "tech_vision": -1,
-                "discovery": 0,
-                "transformational_leadership": -1,
-                "exec_power": -1,
-                "adaptive_resilience": -2,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -1
-              },
-              "weight": 2.5,
-              "next_scene": "ch5_s2_cascade_failure",
-              "consequence_text": "Вы выключаете генератор и уходите в подвалы. Холод, темнота, запасы на три дня. Связь с крепостью потеряна. Вы отдали инициативу стихии."
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "ch5_s2_cascade_failure",
       "background": "settlement_storm_night",
       "characters": ["engineer", "medic"],
-      "events_before": {
-        "day_change": -3,
-        "energy": -20,
-        "water": -15,
-        "people_morale": -15,
-        "notification": "КРИТИЧЕСКОЕ СОБЫТИЕ: Буря повредила водосборник. Запасы воды — на 5 дней. Одновременно — генератор снизил мощность из-за повреждения теплообменника."
-      },
+      "events_before": {},
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "День 11. Буря не утихает — усиливается. Ветер сорвал часть крыши с модуля D. Водосборник повреждён — вода уходит в землю через трещину. Генератор работает, но теплообменник получил удар от обломка — мощность упала до 40%."
+          "text": "Буря пришла. День 11. Ветер не утихает — усиливается. Ветер сорвал часть крыши с модуля D. Водосборник повреждён — вода уходит в землю через трещину. Генератор работает, но теплообменник получил удар от обломка — мощность упала до 40%."
         },
         {
           "speaker": "engineer",
-          "text": "У нас каскадный сбой. Водосборник, теплообменник, крыша модуля D — всё одновременно. Я могу починить одно из трёх за день. Что первое?",
-          "choices": null
+          "text": "У нас каскадный сбой. Водосборник, теплообменник, крыша модуля D — всё одновременно. Я могу починить одно из трёх за день. Что первое?"
         },
         {
           "speaker": "medic",
@@ -125,36 +34,18 @@
                 "cognitive_disruption": 0,
                 "tech_vision": 0,
                 "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
+                "transformational_leadership": -1,
+                "exec_power": 0,
+                "adaptive_resilience": -1,
+                "ecosystem_intelligence": 1,
                 "self_renewal": 0
               },
-              "weight": 1.5,
-              "next_scene": "ch5_s3_fortress_sos",
+              "weight": 1.0,
+              "next_scene": "ch5_s7_final_choice",
               "consequence_text": "Водосборник починен за 18 часов. Но без генератора на полной мощности в поселении минус пять градусов. Дети простужены. Аня перегружена."
             },
             {
               "id": "ch5_s2_c2",
-              "text": "Не выбираем одно — решаем корень. Кира, теплообменник. Григорий — временный резервуар для воды из подручных средств. Фарида — латает крышу. Три команды, три задачи, одновременно.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 2,
-                "adaptive_resilience": 2,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s3_fortress_sos",
-              "consequence_text": "Параллельная атака на все три проблемы. Ни одна не решена идеально, но все стабилизированы. Теплообменник — на 55%. Резервуар — примитивный, но держит. Крыша — залатана тканью."
-            },
-            {
-              "id": "ch5_s2_c3",
               "text": "Связаться с крепостью. Зара обещала поддержку. У них есть вода и укрытие. Можем ли мы эвакуировать самых уязвимых — детей, больных — к ним?",
               "type": "adaptive",
               "scores": {
@@ -163,352 +54,31 @@
                 "discovery": 0,
                 "transformational_leadership": 1,
                 "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 0,
                 "self_renewal": 0
               },
-              "weight": 2.0,
-              "next_scene": "ch5_s3_fortress_sos",
+              "weight": 1.2,
+              "next_scene": "ch5_s7_final_choice",
               "consequence_text": "Вы выходите на связь. Зара отвечает: «Пришлю конвой за детьми и больными. Но дорога опасна — окно 6 часов.» Аня собирает группу эвакуации."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch5_s3_fortress_sos",
-      "background": "radio_room",
-      "characters": ["npc_commander", "engineer"],
-      "events_before": {
-        "day_change": -2,
-        "energy": -5,
-        "notification": "Экстренный вызов от Командора Зары. У крепости — свои проблемы."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Радио. Голос Зары — напряжённый, без обычной жёсткости."
-        },
-        {
-          "speaker": "npc_commander",
-          "text": "Архитектор, у нас аварийная ситуация. Буря повредила стену — южная секция. Если не укрепить в ближайшие два дня — при следующем порыве стена рухнет. У нас нет сварочного оборудования — всё ушло на внутренний ремонт. Ваша Фарида... она могла бы?.. Я знаю, что прошу многого.",
-          "choices": [
-            {
-              "id": "ch5_s3_c1",
-              "text": "Зара, у нас самих кризис. Я не могу отправить Фариду — она нужна здесь. Держитесь своими силами. Мы поможем после бури.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": -1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": -3,
-                "self_renewal": 0
-              },
-              "weight": 3.0,
-              "next_scene": "ch5_s4_betrayal_or_unity",
-              "consequence_text": "Зара молчит. «Понятно. Не забудьте — вы обещали союз.» Связь обрывается. Если стена крепости рухнет — рухнет и ваш союз. И доступ к воде."
             },
             {
-              "id": "ch5_s3_c2",
-              "text": "Фарида едет. Но не одна — с ней поедет Григорий. Пока Фарида варит стену, Григорий установит ваш собственный термальный генератор. Мы закроем две проблемы одним визитом.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 1,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 3,
-                "self_renewal": 0
-              },
-              "weight": 3.0,
-              "next_scene": "ch5_s4_betrayal_or_unity",
-              "consequence_text": "Вы отправляете двух ключевых людей в разгар бури. Рискованно. Но если Фарида укрепит стену, а Григорий поставит генератор — крепость будет привязана к вам не обязательствами, а технологией. Это экосистема."
-            },
-            {
-              "id": "ch5_s3_c3",
-              "text": "Зара, я отправлю Фариду. Но мне нужна ваша помощь взамен — пришлите пять человек для ремонта нашего водосборника. Мы обменяемся специалистами.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s4_betrayal_or_unity",
-              "consequence_text": "Зара: «Справедливо. Пять человек будут у вас через 8 часов.» Взаимопомощь. Обе стороны ослаблены по отдельности, но вместе — справляются."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch5_s4_betrayal_or_unity",
-      "background": "settlement_square_storm",
-      "characters": ["elder", "npc_rebel", "medic"],
-      "events_before": {
-        "day_change": -2,
-        "people_morale": -10,
-        "resources": -10,
-        "notification": "Группа Виктора снова активизировалась. Они требуют закрыть ворота поселения."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 8 до конца бури. Ветер воет. Виктор снова вышел на площадь — на этот раз его поддерживает больше людей."
-        },
-        {
-          "speaker": "npc_rebel",
-          "text": "Архитектор! Вы отправили наших людей в крепость — в разгар бури! У нас водосборник течёт, генератор еле работает — а вы раздаёте наших специалистов! Я требую: закрыть ворота, отозвать всех, сосредоточиться на себе. Хватит играть в героя!",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Виктор не один — за ним половина поселения. Архитектор, это серьёзно.",
-          "choices": null
-        },
-        {
-          "speaker": "medic",
-          "text": "Если мы закроем ворота — мы потеряем связь с крепостью. А значит — потеряем воду, когда она кончится через неделю.",
-          "choices": [
-            {
-              "id": "ch5_s4_c1",
-              "text": "Виктор, я понимаю твой страх. Но закрыть ворота — это смертный приговор. Не для соседей — для нас. У нас нет воды на неделю. Крепость — наш единственный источник. Закрыть ворота = закрыть кран.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch5_s5_final_crisis",
-              "consequence_text": "Цифры убедительнее эмоций. Виктор замолкает — он не знал, что запасы настолько малы. Несколько его сторонников переходят обратно."
-            },
-            {
-              "id": "ch5_s4_c2",
-              "text": "Виктор, ты хочешь руководить? Вот тебе задача: возьми двадцать человек и организуй ремонт модуля D. Крышу нужно восстановить до завтра. Покажи, что ты можешь не только критиковать — но и строить.",
+              "id": "ch5_s2_c3",
+              "text": "Не выбираем одно — решаем корень. Кира, теплообменник. Григорий — временный резервуар для воды из подручных средств. Фарида — латает крышу. Три команды, три задачи, одновременно.",
               "type": "disruptive",
               "scores": {
                 "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 1
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s5_final_crisis",
-              "consequence_text": "Виктор молчит. Потом: «Ладно. Двадцать человек. Крыша модуля D. К завтрашнему утру.» Он уходит с группой. Энергия протеста перенаправлена в работу."
-            },
-            {
-              "id": "ch5_s4_c3",
-              "text": "Ладно, Виктор. Голосуем. Прямо сейчас, на площади. Закрываем ворота или нет. Я подчинюсь решению большинства.",
-              "type": "bureaucratic",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": -2,
-                "exec_power": -2,
-                "adaptive_resilience": -1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -1
-              },
-              "weight": 1.5,
-              "next_scene": "ch5_s5_final_crisis",
-              "consequence_text": "Голосование. Разгар бури, страх, неопределённость. Результат: 52% — за закрытие. Ворота закрыты. Связь с крепостью потеряна. Демократия в панике — плохой советчик."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch5_s5_final_crisis",
-      "background": "settlement_storm_climax",
-      "characters": ["engineer", "medic", "scout", "npc_technician"],
-      "events_before": {
-        "day_change": -3,
-        "energy": -10,
-        "water": -10,
-        "people_morale": -5,
-        "notification": "КРИТИЧЕСКОЕ СОБЫТИЕ: Пик бури. Ветер 130 км/ч. Генератор на пределе. Одновременно — SOS от соседнего поселения, которое не подготовилось."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 5. Пик бури. Ветер срывает всё, что не закреплено. Генератор вибрирует, но держится. И в этот момент — радиосигнал."
-        },
-        {
-          "speaker": "scout",
-          "text": "SOS. Поселение «Заря» — двадцать километров к западу. Пятьдесят человек. Их энергоузел разрушен полностью. Они просят убежища. Женщины, дети, старики. Они замерзают.",
-          "choices": null
-        },
-        {
-          "speaker": "engineer",
-          "text": "Двадцать километров в такую бурю — это самоубийство. Но если мы пошлём транспорт с генератором-прототипом... Хотя если мы его потеряем — у нас не будет резервного источника.",
-          "choices": null
-        },
-        {
-          "speaker": "medic",
-          "text": "Пятьдесят человек. Дети. Архитектор.",
-          "choices": [
-            {
-              "id": "ch5_s5_c1",
-              "text": "Мы не можем рисковать нашими людьми и оборудованием в такую бурю. Передайте «Заре»: пусть укрываются как могут. Мы придём, когда стихнет.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": -1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": -2,
-                "self_renewal": -1
-              },
-              "weight": 2.5,
-              "next_scene": "ch5_s6_aftermath",
-              "consequence_text": "Вы выбрали безопасность своих. Через три дня буря стихает. Вы идёте к «Заре». Из пятидесяти человек выжили тридцать два. Дети — все живы, их спрятали в подвал. Но восемнадцать взрослых замёрзли. Вы смотрите на это и думаете — могли ли вы что-то изменить?"
-            },
-            {
-              "id": "ch5_s5_c2",
-              "text": "Марк — возьми двух добровольцев, прототип генератора и термосы с горячей водой. Едете к «Заре». Не привозите людей сюда — поставьте генератор у них и вернитесь. Мы даём им не убежище, а технологию.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 2,
-                "ecosystem_intelligence": 3,
-                "self_renewal": 1
-              },
-              "weight": 3.0,
-              "next_scene": "ch5_s6_aftermath",
-              "consequence_text": "Марк уходит в бурю. Шестнадцать часов без связи. Потом — сигнал: «Генератор работает. Все живы. Возвращаемся.» Вы рискнули прототипом и тремя людьми — и спасли пятьдесят. И получили союзника, который будет вам должен жизнь."
-            },
-            {
-              "id": "ch5_s5_c3",
-              "text": "Свяжитесь с крепостью «Стена». Зара ближе к «Заре», чем мы. Попросите её послать конвой — если мы не можем, может, они могут.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s6_aftermath",
-              "consequence_text": "Зара отвечает: «Конвой выходит через час. Мы ближе.» Крепость спасает «Зарю». Ваш союз работает — не на словах, а в деле. Три поселения, одна сеть."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch5_s6_aftermath",
-      "background": "settlement_after_storm",
-      "characters": ["engineer", "elder", "medic", "scout", "trader", "npc_technician"],
-      "events_before": {
-        "day_change": -5,
-        "energy": 10,
-        "water": 10,
-        "people_morale": 20,
-        "notification": "Буря стихает. Утро после шторма."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 0. Буря утихла. Поселение «Рассвет» стоит. Побитое, потрёпанное, но — стоит. Термальный генератор работает. Водосборник течёт, но вода есть. Модули повреждены, но люди живы. Все — живы."
-        },
-        {
-          "speaker": "engineer",
-          "text": "Архитектор... мы выжили. Генератор не подвёл. Фильтр выдержал. Я бы не поверила два месяца назад, что мы будем жить на подземном тепле. Спасибо, что рискнули.",
-          "choices": null
-        },
-        {
-          "speaker": "elder",
-          "text": "Я был неправ. Много раз. Я боялся перемен — и едва не убил нас этим страхом. Архитектор, что дальше?",
-          "choices": null
-        },
-        {
-          "speaker": "trader",
-          "text": "У меня новости. Три каравана хотят восстановить маршруты к нам. Они слышали, что у нас есть энергия и союз с крепостью. Мы стали... интересными.",
-          "choices": [
-            {
-              "id": "ch5_s6_c1",
-              "text": "Дальше — восстановление. Починим всё, что сломано. Укрепим стены, починим модули, пополним запасы. Стабильность — вот наш приоритет сейчас.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": -1,
                 "tech_vision": 0,
                 "discovery": 0,
                 "transformational_leadership": 0,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -1
-              },
-              "weight": 1.5,
-              "next_scene": "ch5_s7_final_choice",
-              "consequence_text": "Стабильность. Но те, кто видел, на что вы способны, ждали большего. Кира и Григорий переглядываются — в их глазах вопрос: «И это всё?»"
-            },
-            {
-              "id": "ch5_s6_c2",
-              "text": "Дальше — масштабирование. Мы доказали, что модель работает: распределённая энергия, сеть поселений, обмен технологиями вместо ресурсов. Рустам, начинай переговоры с караванами. Мы не просто выжили — мы создали новый стандарт.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 3,
-                "self_renewal": 2
-              },
-              "weight": 3.0,
-              "next_scene": "ch5_s7_final_choice",
-              "consequence_text": "Рустам улыбается. Кира — тоже. Григорий: «Я могу обучить пять инженеров за месяц. Через полгода у каждого поселения будет свой генератор.» Лев: «Вы хотите изменить мир?» — «Нет, Лев. Мы его уже меняем.»"
-            },
-            {
-              "id": "ch5_s6_c3",
-              "text": "Дальше — уроки. Прежде чем строить новое — я хочу понять, что мы сделали правильно, а что — нет. Соберём данные за 90 дней, проанализируем каждое решение, создадим протокол на случай следующей бури.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 1,
+                "exec_power": 0,
                 "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 2
+                "ecosystem_intelligence": -1,
+                "self_renewal": 0
               },
-              "weight": 2.0,
+              "weight": 1.2,
               "next_scene": "ch5_s7_final_choice",
-              "consequence_text": "Системный подход к рефлексии. Вы документируете всё: что работало, что нет, какие решения были приняты вовремя, какие — с опозданием. Это знание стоит больше, чем ресурсы."
+              "consequence_text": "Параллельная атака на все три проблемы. Ни одна не решена идеально, но все стабилизированы. Теплообменник — на 55%. Резервуар — примитивный, но держит. Крыша — залатана тканью."
             }
           ]
         }
@@ -518,6 +88,9 @@
       "id": "ch5_s7_final_choice",
       "background": "settlement_sunrise",
       "characters": ["engineer", "elder", "scout", "medic", "trader", "npc_technician"],
+      "events_before": {
+        "day_change": -11
+      },
       "dialogues": [
         {
           "speaker": "narrator",
@@ -530,16 +103,16 @@
             {
               "id": "ch5_s7_c1",
               "text": "Это было испытание. Мы его прошли. Теперь — время строить то, что не развалится от следующей бури.",
-              "type": "adaptive",
+              "type": "conservative",
               "scores": {
                 "cognitive_disruption": 0,
                 "tech_vision": 0,
                 "discovery": 0,
                 "transformational_leadership": 1,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
                 "ecosystem_intelligence": 0,
-                "self_renewal": 1
+                "self_renewal": 0
               },
               "weight": 1.0,
               "next_scene": "ch5_s8_epilogue",
@@ -547,39 +120,39 @@
             },
             {
               "id": "ch5_s7_c2",
-              "text": "Это было не испытание — это было начало. Мы не просто выжили. Мы доказали, что можно жить по-другому. И я хочу, чтобы каждое поселение узнало об этом.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 2
-              },
-              "weight": 2.0,
-              "next_scene": "ch5_s8_epilogue",
-              "consequence_text": "Визионерское мышление. Вы видите не конец кризиса, а начало новой эры. Не восстановление старого — а создание нового."
-            },
-            {
-              "id": "ch5_s7_c3",
               "text": "Я хочу поблагодарить каждого из вас. Кира, Марк, Аня, Лев, Рустам, Григорий, Фарида — и Виктор. Без любого из вас мы бы не выжили. Это не моя победа — это наша.",
               "type": "adaptive",
               "scores": {
                 "cognitive_disruption": 0,
                 "tech_vision": 0,
                 "discovery": 0,
-                "transformational_leadership": 2,
+                "transformational_leadership": 0,
                 "exec_power": 0,
                 "adaptive_resilience": 0,
                 "ecosystem_intelligence": 1,
                 "self_renewal": 1
               },
-              "weight": 1.5,
+              "weight": 1.2,
               "next_scene": "ch5_s8_epilogue",
               "consequence_text": "Люди улыбаются. Даже Виктор. Лев кладёт руку вам на плечо. Вы не просто лидер — вы часть чего-то большего, чем вы сами."
+            },
+            {
+              "id": "ch5_s7_c3",
+              "text": "Это было не испытание — это было начало. Мы не просто выжили. Мы доказали, что можно жить по-другому. И я хочу, чтобы каждое поселение узнало об этом.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": -1,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": -1,
+                "self_renewal": -1
+              },
+              "weight": 1.2,
+              "next_scene": "ch5_s8_epilogue",
+              "consequence_text": "Визионерское мышление. Вы видите не конец кризиса, а начало новой эры. Не восстановление старого — а создание нового."
             }
           ]
         }
@@ -589,6 +162,7 @@
       "id": "ch5_s8_epilogue",
       "background": "settlement_new_dawn",
       "characters": [],
+      "events_before": {},
       "dialogues": [
         {
           "speaker": "narrator",

@@ -5,327 +5,18 @@
   "day_start": 35,
   "day_end": 15,
   "events_on_start": {
-    "energy": 55,
-    "water": 35,
-    "people_morale": 50,
-    "resources": 25
+    "day": 35
   },
   "scenes": [
-    {
-      "id": "ch4_s1_water_crisis",
-      "background": "water_collector",
-      "characters": ["medic", "engineer"],
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 34. Энергию вы решили. Но вода — нет. Водосборник работает на минимуме. Подземные источники загрязнены минеральными отложениями — ирония: те же минералы, что засоряют генератор. Чистой воды хватит на 20 дней. Буря — через 35."
-        },
-        {
-          "speaker": "medic",
-          "text": "Архитектор, я не паникёр, но через три недели у нас начнётся обезвоживание. Во время бури дождевая вода будет токсичной — пылевые бури поднимают тяжёлые металлы. Нам нужен очиститель.",
-          "choices": null
-        },
-        {
-          "speaker": "engineer",
-          "text": "Я могу попробовать собрать простой фильтр из подручных материалов. Но это кустарщина — он очистит воду от крупных частиц, не от тяжёлых металлов. Нужна промышленная установка.",
-          "choices": [
-            {
-              "id": "ch4_s1_c1",
-              "text": "Кира, собирай фильтр — хоть какая-то очистка лучше, чем никакой. Параллельно ищем решение получше.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 0
-              },
-              "weight": 1.0,
-              "next_scene": "ch4_s2_fortress_discovery",
-              "consequence_text": "Кира собирает примитивный фильтр. Он работает, но качество воды остаётся сомнительным. Временная мера."
-            },
-            {
-              "id": "ch4_s1_c2",
-              "text": "Промышленный очиститель. Где ближайший? Марк — что ты знаешь о крепостях в радиусе трёх дней пути? У кого-то должна быть такая установка.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s2_fortress_discovery",
-              "consequence_text": "Марк вспоминает: «Крепость «Стена» на востоке. У них есть промышленный очиститель — слышал от караванщиков. Но они не пускают чужих уже два года»."
-            },
-            {
-              "id": "ch4_s1_c3",
-              "text": "Григорий, минеральные отложения из генератора — кальцит и кварц. Можно ли использовать их как фильтрующий материал? Может, решение проблемы воды — в побочном продукте решения проблемы энергии?",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 1
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s2_fortress_discovery",
-              "consequence_text": "Григорий задумывается: «Кварцевый песок действительно используется в фильтрации. Грубый, но рабочий метод. Если добавить активированный уголь — можно убрать органику». Нестандартная связь между двумя проблемами."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch4_s2_fortress_discovery",
-      "background": "wasteland_road",
-      "characters": ["scout", "trader"],
-      "events_before": {
-        "day_change": -2,
-        "water": -5,
-        "notification": "Марк нашёл информацию о крепости «Стена». Рустам знает их историю."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Марк и Рустам делятся тем, что знают о крепости «Стена» — укреплённом поселении в дне пути на восток."
-        },
-        {
-          "speaker": "scout",
-          "text": "«Стена» — бывшая военная база. Сто двадцать человек, стены из бетона, собственный очиститель воды. Их лидер — Командор Зара. Она закрыла крепость два года назад после конфликта с караванами. Никого не пускает.",
-          "choices": null
-        },
-        {
-          "speaker": "trader",
-          "text": "Я торговал с ними раньше. Зара — жёсткая, но не безумная. Конфликт был из-за того, что предыдущий Архитектор нашего поселения обманул их — пообещал технологию в обмен на воду и не выполнил. Они до сих пор злятся.",
-          "choices": [
-            {
-              "id": "ch4_s2_c1",
-              "text": "Если они злятся из-за обмана — мы пойдём с честным предложением. Что мы можем им дать? У нас есть термальный генератор. Рустам, ты можешь организовать встречу?",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 0
-              },
-              "weight": 1.5,
-              "next_scene": "ch4_s3_self_reflection",
-              "consequence_text": "Рустам отправляет гонца. Ответ: «Командор Зара примет одного переговорщика. Без оружия. Через три дня.»"
-            },
-            {
-              "id": "ch4_s2_c2",
-              "text": "Марк, сколько у них людей, какое вооружение? Если переговоры не сработают — какие у нас варианты?",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": -1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": -2,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s3_self_reflection",
-              "consequence_text": "Марк качает головой: «Их сто двадцать, у нас сорок. Стены из бетона. Это не вариант, Архитектор.» Вы поняли, что силовое решение невозможно."
-            },
-            {
-              "id": "ch4_s2_c3",
-              "text": "Предыдущий Архитектор их обманул. Значит, доверие разрушено — и я несу за это ответственность, даже если это был не я. Я поеду к ним лично. С подарком — покажу, как работает термальный генератор.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 2,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
-                "self_renewal": 2
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s3_self_reflection",
-              "consequence_text": "Лев: «Вы хотите ехать лично? В крепость к людям, которые нас ненавидят?» Вы: «Именно поэтому. Послать кого-то другого — это прятаться за делегатами. Доверие восстанавливается лично.»"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch4_s3_self_reflection",
-      "background": "command_room_night",
-      "characters": [],
-      "events_before": {
-        "day_change": -2,
-        "notification": "Ночь перед отъездом в крепость. Время для рефлексии."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Ночь. Вы одни в штабном модуле. На столе — записи всех решений за последние 50 дней. Кира оставила вам журнал системных событий. Марк — карту всех разведок. Аня — статистику по здоровью. Перед вами — зеркало ваших решений."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Вы перечитываете записи и видите паттерн: в некоторых ситуациях вы реагировали мгновенно, в других — откладывали решение. Некоторые решения были основаны на данных, другие — на интуиции. Некоторые предупреждения вы проигнорировали.",
-          "choices": [
-            {
-              "id": "ch4_s3_c1",
-              "text": "[Вы закрываете журнал] Прошлое — прошлое. Сейчас главное — переговоры с крепостью. Нужно подготовить аргументы, а не копаться в ошибках.",
-              "type": "conservative",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 0,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": -2
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s4_fortress_approach",
-              "consequence_text": "Вы фокусируетесь на тактике. Но без понимания своих паттернов вы рискуете повторить те же ошибки в переговорах."
-            },
-            {
-              "id": "ch4_s3_c2",
-              "text": "[Вы перечитываете каждую запись] Где я ошибся сильнее всего? Не по последствиям — а по процессу. Какие сигналы я игнорировал? Где я принимал решения из страха, а не из анализа?",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 3
-              },
-              "weight": 3.0,
-              "next_scene": "ch4_s4_fortress_approach",
-              "consequence_text": "Вы видите: дважды вы откладывали решение, потому что боялись ошибиться. Один раз проигнорировали аномалию, потому что она не вписывалась в вашу картину мира. Этот анализ болезненный — но теперь вы видите себя чётче."
-            },
-            {
-              "id": "ch4_s3_c3",
-              "text": "[Вы показываете журнал Кире утром] Кира, посмотри — я отметил все мои решения за месяц. Покритикуй честно. Мне нужна обратная связь от того, кто видит последствия моих решений ежедневно.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 0,
-                "self_renewal": 2
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s4_fortress_approach",
-              "consequence_text": "Кира: «Вы быстро принимаете решения — это хорошо. Но иногда вы не слушаете, когда вам говорят «подождите». Не потому что совет плохой — а потому что вы уже решили.» Ценная обратная связь."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ch4_s4_fortress_approach",
-      "background": "fortress_exterior",
-      "characters": ["scout", "npc_fortress_guard"],
-      "events_before": {
-        "day_change": -3,
-        "notification": "Вы прибыли к крепости «Стена». Массивные бетонные стены, вооружённая охрана."
-      },
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "Крепость «Стена» — бетонная коробка посреди пустоши. Стены четыре метра высотой. На вышках — вооружённые люди. У ворот — охранник, который смотрит на вас без симпатии."
-        },
-        {
-          "speaker": "npc_fortress_guard",
-          "text": "Стоять. Один — проходит. Остальные — ждут здесь. Оружие? Нет? Хорошо. Командор Зара ждёт вас в зале совещаний. Предупреждаю: она в плохом настроении. Наш очиститель барахлит, а тут ещё вы со своими проблемами.",
-          "choices": [
-            {
-              "id": "ch4_s4_c1",
-              "text": "[Входите молча, следуете за охранником. Оцениваете обстановку: состояние стен, оборудование, людей.]",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 0
-              },
-              "weight": 1.0,
-              "next_scene": "ch4_s5_negotiation",
-              "consequence_text": "Вы замечаете: стены крепкие, но оборудование изношено. Люди выглядят сытыми, но усталыми. Очиститель воды стоит в центре двора — и из-под него течёт ржавая лужа."
-            },
-            {
-              "id": "ch4_s4_c2",
-              "text": "Подождите. Вы сказали — очиститель барахлит? Расскажите подробнее. Что именно не так?",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 2,
-                "transformational_leadership": 0,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 0
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s5_negotiation",
-              "consequence_text": "Охранник удивлён: «Э... Фильтрующие мембраны изнашиваются. У нас нет замен. Зара пытается найти поставщика, но...» Вы: «У нас есть кузнец, которая может изготовить мембраны. Это я скажу Командору.» Козырь в руках до начала переговоров."
-            },
-            {
-              "id": "ch4_s4_c3",
-              "text": "Передайте Командору: я пришёл не с просьбой, а с предложением. И я могу помочь с вашим очистителем.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 1,
-                "exec_power": 0,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 0
-              },
-              "weight": 1.0,
-              "next_scene": "ch4_s5_negotiation",
-              "consequence_text": "Охранник хмыкает и передаёт по рации. Через минуту: «Командор говорит — интересно. Заходите.»"
-            }
-          ]
-        }
-      ]
-    },
     {
       "id": "ch4_s5_negotiation",
       "background": "fortress_hall",
       "characters": ["npc_commander"],
+      "events_before": {},
       "dialogues": [
         {
           "speaker": "narrator",
-          "text": "Зал совещаний. Бетонные стены, карта территории, радиостанция. За столом — Командор Зара. Женщина лет сорока пяти, короткие волосы, шрам на щеке. Глаза — как два сканера."
+          "text": "Прошло время. Воду в поселении удалось стабилизировать, но запасов на сезон бурь не хватит. Марк нашёл крепость «Стена» с рабочим очистителем. Вы — в зале совещаний крепости. Бетонные стены, карта территории, радиостанция. За столом — Командор Зара. Женщина лет сорока пяти, короткие волосы, шрам на щеке. Глаза — как два сканера."
         },
         {
           "speaker": "npc_commander",
@@ -333,55 +24,55 @@
           "choices": [
             {
               "id": "ch4_s5_c1",
+              "text": "Командор, я знаю, что ваш очиститель барахлит. Фильтрующие мембраны изношены. У меня есть кузнец, который может их изготовить. У вас есть вода, которая нужна мне. И у нас обоих есть сезон бурь через месяц. Давайте перестанем считать обиды и начнём считать дни.",
+              "type": "conservative",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 1,
+                "transformational_leadership": -1,
+                "exec_power": 1,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": -1,
+                "self_renewal": 0
+              },
+              "weight": 1.0,
+              "next_scene": "ch4_s6_deal_or_no_deal",
+              "consequence_text": "Зара выпрямляется. «Откуда вы знаете про мембраны?» — «Ваш охранник сказал, что очиститель барахлит. Я инженер — догадался». Пауза. «Ладно. Я слушаю.»"
+            },
+            {
+              "id": "ch4_s5_c2",
               "text": "Ничего не мешает. Вы имеете полное право. Мой предшественник обманул вас, и я это признаю. Я пришёл не оправдываться, а предложить сделку, которая выгодна нам обоим. Но решение — за вами.",
               "type": "adaptive",
               "scores": {
                 "cognitive_disruption": 0,
                 "tech_vision": 0,
                 "discovery": 0,
-                "transformational_leadership": 2,
+                "transformational_leadership": 1,
                 "exec_power": 0,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 1
-              },
-              "weight": 1.5,
-              "next_scene": "ch4_s6_deal_or_no_deal",
-              "consequence_text": "Зара смотрит на вас несколько секунд. «По крайней мере, вы не врёте. Говорите — что за сделка?»"
-            },
-            {
-              "id": "ch4_s5_c2",
-              "text": "Командор, я знаю, что ваш очиститель барахлит. Фильтрующие мембраны изношены. У меня есть кузнец, который может их изготовить. У вас есть вода, которая нужна мне. И у нас обоих есть сезон бурь через месяц. Давайте перестанем считать обиды и начнём считать дни.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 1,
-                "tech_vision": 0,
-                "discovery": 1,
-                "transformational_leadership": 2,
-                "exec_power": 2,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 2,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": 0,
                 "self_renewal": 0
               },
-              "weight": 3.0,
+              "weight": 1.2,
               "next_scene": "ch4_s6_deal_or_no_deal",
-              "consequence_text": "Зара выпрямляется. «Откуда вы знаете про мембраны?» — «Ваш охранник сказал, что очиститель барахлит. Я инженер — догадался». Пауза. «Ладно. Я слушаю.»"
+              "consequence_text": "Зара смотрит на вас несколько секунд. «По крайней мере, вы не врёте. Говорите — что за сделка?»"
             },
             {
               "id": "ch4_s5_c3",
               "text": "Командор, мы оба знаем, что буря уничтожит любое поселение, которое будет в изоляции. Ни ваши стены, ни наш генератор по отдельности не спасут. Но вместе — шанс есть. Я предлагаю не сделку, а союз.",
               "type": "disruptive",
               "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 1,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 0,
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": -1,
+                "transformational_leadership": 0,
+                "exec_power": -1,
                 "adaptive_resilience": 0,
-                "ecosystem_intelligence": 3,
-                "self_renewal": 1
+                "ecosystem_intelligence": 1,
+                "self_renewal": 0
               },
-              "weight": 3.0,
+              "weight": 1.2,
               "next_scene": "ch4_s6_deal_or_no_deal",
               "consequence_text": "Зара откидывается в кресле. Тишина. «Союз? Последний, кто предлагал мне союз, украл наши ресурсы. Чем вы отличаетесь?» — «Тем, что у меня есть то, чего нет ни у кого: термальный генератор. Бесплатная энергия из-под земли. И я готов поделиться технологией, а не обменять её.»"
             }
@@ -394,8 +85,7 @@
       "background": "fortress_hall",
       "characters": ["npc_commander", "trader"],
       "events_before": {
-        "day_change": -1,
-        "notification": "Переговоры с Командором Зарой продолжаются."
+        "day_change": -10
       },
       "dialogues": [
         {
@@ -408,42 +98,6 @@
           "choices": [
             {
               "id": "ch4_s6_c1",
-              "text": "Первое и второе — принято. Третье — нет. Мой предшественник уже не руководит. Наказывать человека, который больше не у власти — это не справедливость, это месть. Я предлагаю вместо этого — публичные извинения от поселения «Рассвет». Лично от меня.",
-              "type": "adaptive",
-              "scores": {
-                "cognitive_disruption": 0,
-                "tech_vision": 0,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 1,
-                "ecosystem_intelligence": 1,
-                "self_renewal": 1
-              },
-              "weight": 2.0,
-              "next_scene": "ch4_s7_chapter_end",
-              "consequence_text": "Зара думает. «Извинения... Слова дёшевы». — «Тогда пусть это будут не слова. Я публично приму ответственность за долг моего поселения — и верну его конкретными делами.» Зара кивает: «Договорились.»"
-            },
-            {
-              "id": "ch4_s6_c2",
-              "text": "Зара, все три условия — о прошлом и о вещах. Я хочу предложить четвёртое — о будущем. Совместная подготовка к сезону бурь. Не обмен ресурсами, а общая система. Ваша вода + наша энергия + общая связь через ретрансляционную станцию. Сеть выживания, а не два отдельных бункера.",
-              "type": "disruptive",
-              "scores": {
-                "cognitive_disruption": 2,
-                "tech_vision": 2,
-                "discovery": 0,
-                "transformational_leadership": 2,
-                "exec_power": 1,
-                "adaptive_resilience": 0,
-                "ecosystem_intelligence": 3,
-                "self_renewal": 1
-              },
-              "weight": 3.0,
-              "next_scene": "ch4_s7_chapter_end",
-              "consequence_text": "Зара впервые за переговоры улыбается. «Вы думаете масштабнее, чем ваш предшественник. Ладно. Сеть выживания. Мне нравится. Но если вы обманете — я лично приду за вами.» Рукопожатие."
-            },
-            {
-              "id": "ch4_s6_c3",
               "text": "Все три условия приняты. Мне нужна вода для моих людей — я сделаю всё, что вы просите. Когда начинаем?",
               "type": "conservative",
               "scores": {
@@ -451,31 +105,52 @@
                 "tech_vision": 0,
                 "discovery": 0,
                 "transformational_leadership": -1,
-                "exec_power": 1,
+                "exec_power": 0,
                 "adaptive_resilience": -1,
                 "ecosystem_intelligence": 0,
-                "self_renewal": -1
+                "self_renewal": 0
               },
-              "weight": 1.5,
-              "next_scene": "ch4_s7_chapter_end",
+              "weight": 1.0,
+              "next_scene": "",
               "consequence_text": "Зара довольна. Но вы отдали слишком много: технологию без ограничений и публичное унижение коллеги. Ваша команда узнаёт об условиях — Лев потрясён, Кира молча уходит."
+            },
+            {
+              "id": "ch4_s6_c2",
+              "text": "Первое и второе — принято. Третье — нет. Мой предшественник уже не руководит. Наказывать человека, который больше не у власти — это не справедливость, это месть. Я предлагаю вместо этого — публичные извинения от поселения «Рассвет». Лично от меня.",
+              "type": "adaptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 1,
+                "exec_power": 0,
+                "adaptive_resilience": 0,
+                "ecosystem_intelligence": -1,
+                "self_renewal": 0
+              },
+              "weight": 1.2,
+              "next_scene": "",
+              "consequence_text": "Зара думает. «Извинения... Слова дёшевы». — «Тогда пусть это будут не слова. Я публично приму ответственность за долг моего поселения — и верну его конкретными делами.» Зара кивает: «Договорились.»"
+            },
+            {
+              "id": "ch4_s6_c3",
+              "text": "Зара, все три условия — о прошлом и о вещах. Я хочу предложить четвёртое — о будущем. Совместная подготовка к сезону бурь. Не обмен ресурсами, а общая система. Ваша вода + наша энергия + общая связь через ретрансляционную станцию. Сеть выживания, а не два отдельных бункера.",
+              "type": "disruptive",
+              "scores": {
+                "cognitive_disruption": 0,
+                "tech_vision": 0,
+                "discovery": 0,
+                "transformational_leadership": 0,
+                "exec_power": 0,
+                "adaptive_resilience": 1,
+                "ecosystem_intelligence": 1,
+                "self_renewal": 0
+              },
+              "weight": 1.2,
+              "next_scene": "",
+              "consequence_text": "Зара впервые за переговоры улыбается. «Вы думаете масштабнее, чем ваш предшественник. Ладно. Сеть выживания. Мне нравится. Но если вы обманете — я лично приду за вами.» Рукопожатие."
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "ch4_s7_chapter_end",
-      "background": "road_back",
-      "characters": [],
-      "dialogues": [
-        {
-          "speaker": "narrator",
-          "text": "День 15. Вы возвращаетесь из крепости. За спиной — договор (или его попытка). Впереди — поселение, которое ждёт ваших решений. Вода, энергия, союз — части головоломки начинают складываться. Но главный урок этой главы — не в переговорах с Зарой. Главный урок — в зеркале. Вы увидели свои паттерны: как вы реагируете на давление, на неопределённость, на конфликт. Какие сигналы игнорируете. Как принимаете решения — и как откладываете их. Сезон бурь покажет, научились ли вы чему-нибудь."
-        },
-        {
-          "speaker": "narrator",
-          "text": "Конец Главы 4. Союзы выкованы. Ошибки осознаны. Осталось 15 дней."
         }
       ]
     }
