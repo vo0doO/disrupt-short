@@ -589,7 +589,7 @@ async def reset_game(current_user=Depends(get_current_user)):
     async with async_session() as db:
         result = await db.execute(select(GameSession).where(
             GameSession.user_id == current_user["id"],
-            GameSession.status.in_(["active", "completed"])
+            GameSession.status == "active"
         ))
         sessions = result.scalars().all()
         for s in sessions:
