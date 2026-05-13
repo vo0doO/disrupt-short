@@ -11,21 +11,21 @@ let pendingCallback = null;
 
 // Character data
 const CHARACTERS = {
-    engineer:   { name: 'Инженер Кира', initials: '⚙️', color: 'engineer', portrait: '/game-short/static/img/characters/kira.png' },
-    scout:      { name: 'Разведчик Марк', initials: '🧭', color: 'scout', portrait: '/game-short/static/img/characters/mark.png' },
-    elder:      { name: 'Старейшина Лев', initials: '👴', color: 'elder', portrait: '/game-short/static/img/characters/lev.png' },
-    medic:      { name: 'Медик Аня', initials: '🩺', color: 'medic', portrait: '/game-short/static/img/characters/anya.png' },
-    trader:     { name: 'Торговец Рустам', initials: '📦', color: 'trader', portrait: '/game-short/static/img/characters/rustam.png' },
-    narrator:   { name: 'Рассказчик', initials: '✦', color: 'narrator', portrait: '/game-short/static/img/characters/narrator.jpg' },
-    guard:      { name: 'Стражник', initials: '🛡️', color: 'guard', portrait: null },
-    commander:  { name: 'Командир', initials: '⚔️', color: 'commander', portrait: null },
-    scientist:  { name: 'Учёный', initials: '🔬', color: 'scientist', portrait: null },
-    farmer:     { name: 'Фермер', initials: '🌾', color: 'farmer', portrait: null },
-    activist:   { name: 'Активист', initials: '✊', color: 'activist', portrait: null },
-    mentor:     { name: 'Ментор', initials: '🎓', color: 'mentor', portrait: null },
-    npc_technician:     { name: 'Техник Григорий', initials: '🔧', color: 'scientist', portrait: '/game-short/static/img/characters/grigoriy.png' },
-    npc_rebel:          { name: 'Виктор', initials: '🔥', color: 'activist', portrait: '/game-short/static/img/characters/viktor.jpg' },
-    npc_commander:      { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.png' },
+    engineer: { name: 'Инженер Кира', initials: '⚙️', color: 'engineer', portrait: '/game-short/static/img/characters/kira.png' },
+    scout: { name: 'Разведчик Марк', initials: '🧭', color: 'scout', portrait: '/game-short/static/img/characters/mark.png' },
+    elder: { name: 'Старейшина Лев', initials: '👴', color: 'elder', portrait: '/game-short/static/img/characters/lev.png' },
+    medic: { name: 'Медик Аня', initials: '🩺', color: 'medic', portrait: '/game-short/static/img/characters/anya.png' },
+    trader: { name: 'Торговец Рустам', initials: '📦', color: 'trader', portrait: '/game-short/static/img/characters/rustam.png' },
+    narrator: { name: 'Рассказчик', initials: '✦', color: 'narrator', portrait: '/game-short/static/img/characters/narrator.jpg' },
+    guard: { name: 'Стражник', initials: '🛡️', color: 'guard', portrait: null },
+    commander: { name: 'Командир', initials: '⚔️', color: 'commander', portrait: null },
+    scientist: { name: 'Учёный', initials: '🔬', color: 'scientist', portrait: null },
+    farmer: { name: 'Фермер', initials: '🌾', color: 'farmer', portrait: null },
+    activist: { name: 'Активист', initials: '✊', color: 'activist', portrait: null },
+    mentor: { name: 'Ментор', initials: '🎓', color: 'mentor', portrait: null },
+    npc_technician: { name: 'Техник Григорий', initials: '🔧', color: 'scientist', portrait: '/game-short/static/img/characters/grigoriy.png' },
+    npc_rebel: { name: 'Виктор', initials: '🔥', color: 'activist', portrait: '/game-short/static/img/characters/viktor.jpg' },
+    npc_commander: { name: 'Командир Зара', initials: '⚔️', color: 'commander', portrait: '/game-short/static/img/characters/zara.png' },
     npc_fortress_guard: { name: 'Стражник крепости', initials: '🛡️', color: 'guard', portrait: '/game-short/static/img/characters/fortress_guard.jpg' },
     npc_caravan_leader: { name: 'Фарида', initials: '🧣', color: 'trader', portrait: '/game-short/static/img/characters/farida.jpg' }
 };
@@ -50,10 +50,11 @@ async function startGame() {
         const data = await api('/api/game/start', { method: 'POST' });
         gameSession = data.session_id;
         currentChapter = data.chapter || 1;
-        if (!data.resumed) _maxProgress = 0;
+        _maxProgress = 0;
         updateHUD(data.game_state);
         updateChapterBadge(data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
         initProgressDots();
+        updateProgress(currentChapter, 0, 5);
 
         if (!data.resumed) {
             await showChapterTransition(currentChapter, data.chapter_title || `\u0413\u043b\u0430\u0432\u0430 ${currentChapter}`);
@@ -433,11 +434,11 @@ function showConsequence(text) {
 function showConsequenceWithNext(data, newChapter, isNewChapter) {
     const el = document.getElementById('game-consequence');
     if (!el) return proceedToNextScene(data, newChapter, isNewChapter);
-    
+
     // Remove old next button if exists
     const oldBtn = el.querySelector('.consequence-next-btn');
     if (oldBtn) oldBtn.remove();
-    
+
     // Add "Next" button
     const btn = document.createElement('button');
     btn.className = 'consequence-next-btn';
@@ -483,7 +484,7 @@ function showNextButton() {
         btn.textContent = '...';
         try {
             const data = await api('/api/game/next', { method: 'POST' });
-            
+
             if (data.type === 'game_complete') {
                 updateProgress(6, 0, 1);
                 showPage('report');
