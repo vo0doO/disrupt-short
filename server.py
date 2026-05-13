@@ -150,8 +150,7 @@ async def me(current_user=Depends(get_current_user)):
         if not user:
             raise HTTPException(404, "User not found")
         # Get active session
-        sess_result = await db.execute(select(GameSession).where(GameSession.user_id == user.id, GameSession.status == "active"))
-        active_session = sess_result.scalar_one_or_none()
+        active_session = await get_active_session(db, user.id)
         # Get completed sessions
         comp_result = await db.execute(select(GameSession).where(GameSession.user_id == user.id, GameSession.status == "completed"))
         completed = comp_result.scalars().all()
@@ -172,12 +171,19 @@ def get_first_scene_id(chapter):
     scenes = ch_data.get("scenes", [])
     return scenes[0]["id"] if scenes else None
 
+async def get_active_session(db, user_id):
+    result = await db.execute(
+        select(GameSession)
+        .where(GameSession.user_id == user_id, GameSession.status == "active")
+        .order_by(GameSession.started_at.desc())
+    )
+    return result.scalars().first()
+
 @app.post("/api/game/start")
 async def start_game(current_user=Depends(get_current_user)):
     async with async_session() as db:
         # Check for active session
-        result = await db.execute(select(GameSession).where(GameSession.user_id == current_user["id"], GameSession.status == "active"))
-        existing = result.scalar_one_or_none()
+        existing = await get_active_session(db, current_user["id"])
         if existing:
             # Resume existing
             scene = get_scene(existing.current_chapter, existing.current_scene)
@@ -201,8 +207,7 @@ async def start_game(current_user=Depends(get_current_user)):
 @app.get("/api/game/state")
 async def game_state(current_user=Depends(get_current_user)):
     async with async_session() as db:
-        result = await db.execute(select(GameSession).where(GameSession.user_id == current_user["id"], GameSession.status == "active"))
-        session = result.scalar_one_or_none()
+        session = await get_active_session(db, current_user["id"])
         if not session:
             return {"active": False}
         scene = get_scene(session.current_chapter, session.current_scene)
@@ -218,8 +223,7 @@ async def game_state(current_user=Depends(get_current_user)):
 @app.post("/api/game/choice")
 async def make_choice(req: ChoiceRequest, current_user=Depends(get_current_user)):
     async with async_session() as db:
-        result = await db.execute(select(GameSession).where(GameSession.user_id == current_user["id"], GameSession.status == "active"))
-        session = result.scalar_one_or_none()
+        session = await get_active_session(db, current_user["id"])
         if not session:
             raise HTTPException(400, "No active game session")
         
@@ -335,8 +339,7 @@ async def make_choice(req: ChoiceRequest, current_user=Depends(get_current_user)
 async def next_scene(current_user=Depends(get_current_user)):
     """Advance to next chapter when current scene has no choices (end-of-chapter narrative)."""
     async with async_session() as db:
-        result = await db.execute(select(GameSession).where(GameSession.user_id == current_user["id"], GameSession.status == "active"))
-        session = result.scalar_one_or_none()
+        session = await get_active_session(db, current_user["id"])
         if not session:
             raise HTTPException(400, "No active game session")
         
