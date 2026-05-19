@@ -1,6 +1,52 @@
-import json, httpx
+import json, httpx, traceback
+from tenacity import retry, stop_after_attempt, wait_exponential
 from config import OPENROUTER_API_KEY
 from scoring import COMPETENCY_NAMES, COMPETENCY_KEYS, LEVEL_NAMES
+
+LLM_MODEL = "anthropic/claude-sonnet-4"
+LLM_TIMEOUT = 30.0
+LLM_MAX_TOKENS = 4096
+
+
+def _log_attempt(retry_state):
+    if retry_state.outcome and retry_state.outcome.failed:
+        exc = retry_state.outcome.exception()
+        print(f"LLM attempt {retry_state.attempt_number} failed: {exc!r}")
+
+
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(min=1, max=10),
+    after=_log_attempt,
+    reraise=True,
+)
+async def _call_openrouter(prompt: str) -> dict:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(timeout=LLM_TIMEOUT)) as client:
+        resp = await client.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": LLM_MODEL,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.5,
+                "max_tokens": LLM_MAX_TOKENS,
+            },
+        )
+        resp.raise_for_status()
+        content = resp.json()["choices"][0]["message"]["content"]
+
+        content = content.strip()
+        if content.startswith("```json"):
+            content = content[7:]
+        elif content.startswith("```"):
+            content = content[3:]
+        if content.endswith("```"):
+            content = content[:-3]
+
+        return json.loads(content.strip())
 
 COMPETENCY_DESCRIPTIONS = {
     "cognitive_disruption": "Способность радикально перестраивать ментальные модели и находить нелинейные решения",
@@ -171,66 +217,40 @@ async def generate_report_text(session_id: str, scores: dict, actions: list, arc
 Отвечай ТОЛЬКО валидным JSON. Без маркдаун-обёрток, без комментариев."""
 
     try:
-        async with httpx.AsyncClient(timeout=120) as client:
-            resp = await client.post(
-                "https://openrouter.ai/api/v1/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-                    "Content-Type": "application/json"
-                },
-                json={
-                    "model": "anthropic/claude-sonnet-4",
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.5,
-                    "max_tokens": 4096
-                }
-            )
-            data = resp.json()
-            content = data["choices"][0]["message"]["content"]
-            
-            # Strip markdown fences if present
-            if content.strip().startswith("```"):
-                content = content.strip()
-                if content.startswith("```json"):
-                    content = content[7:]
-                elif content.startswith("```"):
-                    content = content[3:]
-                if content.endswith("```"):
-                    content = content[:-3]
-            
-            result = json.loads(content.strip())
-            
-            # Normalize: extract summary and justifications for backward compat
-            profile = result.get("block1_profile", {})
-            matrix = result.get("block2_competency_matrix", {})
-            
-            justifications = {}
-            for key in COMPETENCY_KEYS:
-                entry = matrix.get(key, {})
-                name = COMPETENCY_NAMES.get(key, key)
-                parts = []
-                if entry.get("behavioral_indicators"):
-                    parts.append(f"Поведенческие индикаторы: {entry['behavioral_indicators']}")
-                if entry.get("strengths"):
-                    parts.append(f"Сильные стороны: {entry['strengths']}")
-                if entry.get("barriers"):
-                    parts.append(f"Барьеры: {entry['barriers']}")
-                justifications[key] = " ".join(parts) if parts else f"Уровень {matrix.get(key, {}).get('score', '?')}/5"
-            
-            return {
-                "summary": profile.get("summary", ""),
-                "justifications": justifications,
-                "block1_profile": profile,
-                "block2_competency_matrix": matrix,
-                "block3_decision_analysis": result.get("block3_decision_analysis", {}),
-                "block4_business_forecast": result.get("block4_business_forecast", {}),
-                "block5_development_plan": result.get("block5_development_plan", {}),
-                "archetype": profile.get("archetype_role", ""),
-                "key_insight": profile.get("key_insight", ""),
-                "integral_score": profile.get("integral_score", 3)
-            }
+        result = await _call_openrouter(prompt)
+
+        # Normalize: extract summary and justifications for backward compat
+        profile = result.get("block1_profile", {})
+        matrix = result.get("block2_competency_matrix", {})
+
+        justifications = {}
+        for key in COMPETENCY_KEYS:
+            entry = matrix.get(key, {})
+            name = COMPETENCY_NAMES.get(key, key)
+            parts = []
+            if entry.get("behavioral_indicators"):
+                parts.append(f"Поведенческие индикаторы: {entry['behavioral_indicators']}")
+            if entry.get("strengths"):
+                parts.append(f"Сильные стороны: {entry['strengths']}")
+            if entry.get("barriers"):
+                parts.append(f"Барьеры: {entry['barriers']}")
+            justifications[key] = " ".join(parts) if parts else f"Уровень {matrix.get(key, {}).get('score', '?')}/5"
+
+        return {
+            "summary": profile.get("summary", ""),
+            "justifications": justifications,
+            "block1_profile": profile,
+            "block2_competency_matrix": matrix,
+            "block3_decision_analysis": result.get("block3_decision_analysis", {}),
+            "block4_business_forecast": result.get("block4_business_forecast", {}),
+            "block5_development_plan": result.get("block5_development_plan", {}),
+            "archetype": profile.get("archetype_role", ""),
+            "key_insight": profile.get("key_insight", ""),
+            "integral_score": profile.get("integral_score", 3),
+        }
     except Exception as e:
-        print(f"LLM report generation error: {e}")
+        print(f"LLM report generation error (all retries exhausted): {e!r}")
+        traceback.print_exc()
         return _generate_fallback(scores, actions)
 
 
